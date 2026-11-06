@@ -1,0 +1,48 @@
+name: Package Mark II Blockbench model
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "models/mark2_core.bbmodel"
+      - ".github/workflows/package-model.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify model file
+        run: test -s models/mark2_core.bbmodel
+
+      - name: Create ZIP package
+        run: |
+          mkdir -p dist
+          cp models/mark2_core.bbmodel dist/Mark_II_Blockbench_Model.bbmodel
+          cat > dist/LEIA-ME.txt <<'EOF'
+          IRON MAN MARK II - MODELO BLOCKBENCH
+
+          1. Extraia este ZIP.
+          2. Abra o Blockbench.
+          3. Use Arquivo > Abrir Modelo.
+          4. Selecione Mark_II_Blockbench_Model.bbmodel.
+
+          Este pacote contém o arquivo-fonte editável do modelo.
+          EOF
+          cd dist
+          zip -9 Mark_II_Blockbench_Model.zip Mark_II_Blockbench_Model.bbmodel LEIA-ME.txt
+
+      - name: Upload downloadable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mark-II-Blockbench-Model
+          path: dist/Mark_II_Blockbench_Model.zip
+          if-no-files-found: error
+          retention-days: 30
