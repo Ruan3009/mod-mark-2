@@ -1,48 +1,50 @@
 # Iron Man Mark II — Minecraft Bedrock
 
-Projeto em desenvolvimento de uma armadura inspirada na Mark II (2008), com destino ao Minecraft Bedrock/Android.
+Projeto em desenvolvimento de uma armadura inspirada na Mark II (2008), para Minecraft Bedrock/Android.
 
-## Estado do projeto
+## Estado atual
 
-<badge>Etapa 2 concluída</badge>
+**Etapa 2 — modelagem e preparação do rig: em andamento.**
 
-A modelagem-base foi considerada concluída e o projeto avançou para a etapa 3: animações e sistemas da armadura.
+A etapa 2 ainda não está concluída. O trabalho atual é aumentar o nível de detalhe, preparar as peças para animações independentes e validar a aparência antes de iniciar a implementação dos sistemas de voo e montagem.
 
-- Fonte editável do Blockbench: 7 grupos, 103 cubos, resolução UV 256×256.
-- Textura procedural de titânio prateado escovado (256×256), com área ciano reservada aos olhos e ao reator.
-- Material PBR de titânio incorporado ao arquivo-fonte.
-- Capacete com placas laterais, sobrancelha, mandíbula, crista central e acabamento traseiro.
-- Tronco com placas de clavícula e peitoral, aberturas/vents, costelas laterais, segmentos abdominais e painéis traseiros.
-- Ombros, bíceps, cotovelos, antebraços, punhos e mãos com placas adicionais; dedos e polegares modelados individualmente.
-- Pernas com placas de quadril, coxas, joelheiras, canelas, trilhos laterais, tornozelos e biqueiras.
-- Quatro geometrias separadas: capacete, peitoral (incluindo braços e mãos completos), leggings e botas.
-- Quatro definições iniciais de itens equipáveis, quatro attachables, manifests e nomes pt-BR/en-US.
-- IDs de geometria e slots dos itens conferidos estruturalmente.
+### Fonte atual do Blockbench
 
-## Validação e limitações conhecidas
+- 19 grupos e 123 cubos.
+- 4 locators técnicos para os repulsores das palmas e propulsores das solas.
+- Duas texturas incorporadas: titânio escovado e ciano emissivo.
+- Resolução UV de 256×256.
+- Esqueleto com grupos independentes para braço superior, antebraço, mão, coxa, perna inferior e pé.
+- Reforços visuais adicionados às lentes dos repulsores das palmas, às saídas de propulsão das botas e às grelhas traseiras.
+- Quatro geometrias de equipamento: capacete, peitoral, leggings e botas.
 
-- Validação estrutural do Blockbench: 0 erros e 0 avisos nos gates executados.
-- Validação da animação existente: 0 erros e 0 avisos nos gates executados.
-- A validação estrutural não substitui inspeção visual nem teste dentro do Minecraft.
-- Renderização headless falhou no Android ARM64 porque o módulo nativo `android-arm64.dawn.node` não está disponível no pacote WebGPU instalado.
-- Ainda não existe pacote final `.mcaddon` nem teste in-game documentado.
+## Validação e limitações
+
+- Validação estrutural: 0 erros; há avisos de interseção em juntas e encaixes que ainda precisam de revisão visual.
+- Simetria esquerda/direita aprovada pelo validador.
+- A validação de animações da única animação existente não aponta erros, mas ainda não existem animações de voo ou de montagem.
+- A renderização headless não funciona neste ambiente Android ARM64 porque o módulo `android-arm64.dawn.node` do WebGPU não está disponível.
+- A inspeção visual dentro do Minecraft ainda não foi concluída.
+- Ainda não existe pacote final `.mcaddon` testado.
+
+## O que falta na etapa 2
+
+1. Refinar as proporções e silhueta comparando com referências da Mark II do filme.
+2. Melhorar detalhes mecânicos: juntas, pistões, painéis, recortes, parafusos e acabamento das placas.
+3. Revisar UVs e textura para evitar repetição simples e dar aspecto de titânio metálico mais convincente.
+4. Verificar visualmente todas as vistas, especialmente costas, mãos, botas e encaixes entre peças.
+5. Conferir alinhamento das quatro peças equipáveis no jogador Bedrock.
+
+## Planejamento da etapa 3
+
+A pesquisa técnica de voo está documentada em [docs/FLIGHT_SYSTEM.md](docs/FLIGHT_SYSTEM.md), mas a implementação permanece aguardando a conclusão da etapa 2. A meta é voo tridimensional com postura horizontal, inclinação natural, aceleração progressiva, rotação visual, propulsores e frenagem.
 
 ## Arquivos principais
 
-- `models/mark2_core.bbmodel`: fonte editável do Blockbench, com texturas e animação.
-- `development/resource_pack/models/entity/mark2.geo.json`: geometria completa com 103 cubos.
-- `development/resource_pack/models/entity/mark2_armor.geo.json`: quatro geometrias separadas para as peças equipáveis.
+- `models/mark2_core.bbmodel`: fonte editável atual do Blockbench.
+- `development/resource_pack/models/entity/mark2.geo.json`: geometria completa exportada.
+- `development/resource_pack/models/entity/mark2_armor.geo.json`: geometrias separadas para as quatro peças equipáveis.
 - `development/resource_pack/animations/mark2.animation.json`: animação Bedrock atual.
-- `development/resource_pack/attachables/`: attachables do capacete, peitoral, leggings e botas.
-- `development/resource_pack/textures/entity/mark2_titanium.png`: atlas prateado/ciano.
-- `development/behavior_pack/items/`: quatro definições de itens equipáveis.
-
-## Etapa 3 — animações e sistemas
-
-Prioridade atual: voo da Mark II. O objetivo é um voo tridimensional controlável, com postura horizontal, inclinação progressiva nas curvas, aceleração suave, desaceleração e efeitos dos propulsores nas mãos e nos pés.
-
-A arquitetura em avaliação usa uma entidade voadora montável com `minecraft:input_air_controlled`, enquanto as animações do modelo representam inclinação, rotação e poses de voo. A documentação está em [docs/FLIGHT_SYSTEM.md](docs/FLIGHT_SYSTEM.md).
-
-A implementação ainda depende de confirmar a versão do Minecraft Bedrock alvo e testar como o jogador e as peças equipáveis serão renderizados durante a montaria. Não considerar giros completos/barrel rolls como resolvidos até esse protótipo ser testado.
-
-Depois do voo: montagem por comando e estação, efeitos de propulsão, HUD/alertas, falha por altitude, validação dos packs, geração do `.mcaddon` e testes no Bedrock Android.
+- `development/resource_pack/attachables/`: attachables das quatro peças.
+- `development/resource_pack/textures/entity/mark2_titanium.png`: textura do material prateado/ciano.
+- `development/behavior_pack/items/`: definições dos itens equipáveis.
