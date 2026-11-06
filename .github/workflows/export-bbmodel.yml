@@ -1,0 +1,32 @@
+name: Export original Mark II Blockbench model
+on:
+  push:
+    paths:
+      - "models/mark2_core.bbmodel"
+      - ".github/workflows/export-bbmodel.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Blockbench source
+        run: |
+          python - <<'PY'
+          import json
+          p = "models/mark2_core.bbmodel"
+          with open(p, encoding="utf-8") as f:
+              m = json.load(f)
+          assert m["meta"]["format_version"] == "5.0"
+          assert m["meta"]["model_format"] == "bedrock"
+          assert len(m["elements"]) > 0
+          print("Valid Blockbench Bedrock model:", len(m["elements"]), "elements")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mark-II-Original-BBModel
+          path: models/mark2_core.bbmodel
+          if-no-files-found: error
+          retention-days: 30
