@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Iron Man Mark II - Resource",
+    "description": "Modelos e texturas da armadura Mark II.",
+    "uuid": "7bdf2b3c-4a26-4a43-9e9a-0e2a7b7c1122",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "bb8ac5e7-9f75-4b56-aee6-7c8a5f5e0a13",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
