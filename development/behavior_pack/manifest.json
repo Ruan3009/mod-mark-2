@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Iron Man Mark II - Behavior",
+    "description": "Itens equipáveis da armadura Mark II.",
+    "uuid": "f6adcb31-51f7-4e7d-a0bc-6ec6ccf57c11",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ad44d5be-4d77-47b5-96c7-0d16fbd9d3e0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7bdf2b3c-4a26-4a43-9e9a-0e2a7b7c1122",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
