@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - audit/v11-2-integration-2026-11-08
     paths:
       - "development/**"
       - ".github/workflows/package-addon.yml"
+      - "mark2_v11_2_animation_v3_1_recovered.bbmodel"
   workflow_dispatch:
 
 permissions:
@@ -38,11 +40,44 @@ jobs:
           assert rp_manifest["header"]["uuid"] != bp_manifest["header"]["uuid"]
           assert bp_manifest["dependencies"][0]["uuid"] == rp_manifest["header"]["uuid"]
 
-          geometry = load(rp / "models/entity/mark2_armor.geo.json")
+          geometry = load(rp / "models/entity/mark2_v11_2_armor.geo.json")
           geometry_ids = {
               item["description"]["identifier"]
               for item in geometry["minecraft:geometry"]
           }
+          expected_geometry_ids = {f"geometry.mark2.v11_2.{part}" for part in ("helmet", "chestplate", "leggings", "boots")}
+          assert geometry_ids == expected_geometry_ids, f"Unexpected v11.2 slot geometries: {sorted(geometry_ids)}"
+
+          # Every non-metal material used by v11.2 faces must have a named slot material.
+          for model in geometry["minecraft:geometry"]:
+              for bone in model["bones"]:
+                  for cube in bone.get("cubes", []):
+                      for face in cube.get("uv", {}).values():
+                          material_name = face.get("material_instance")
+                          if material_name:
+                              assert material_name in ("arc", "graphite"), f"Unknown material instance: {material_name}"
+
+          # Confirm the recovered v11.2 full rig and its animation catalog remain aligned.
+          full_geometry = load(rp / "models/entity/mark2.geo.json")
+          full_entries = full_geometry["minecraft:geometry"]
+          assert len(full_entries) == 1
+          full_model = full_entries[0]
+          assert full_model["description"]["identifier"] == "geometry.mark2.armor"
+          full_bones = {bone["name"] for bone in full_model["bones"]}
+          assert len(full_bones) == 54, f"Expected 54 v11.2 bones, found {len(full_bones)}"
+
+          animation_data = load(rp / "animations/mark2.animation.json")
+          animation_clips = animation_data["animations"]
+          assert len(animation_clips) == 461, f"Expected 461 animation clips, found {len(animation_clips)}"
+          animation_bones = {
+              bone_name
+              for clip in animation_clips.values()
+              for bone_name in clip.get("bones", {})
+          }
+          missing_animation_bones = animation_bones - full_bones
+          assert not missing_animation_bones, (
+              f"Animation bones missing from v11.2 geometry: {sorted(missing_animation_bones)}"
+          )
 
           for part in ("helmet", "chestplate", "leggings", "boots"):
               item_id = f"mark2:mark2_{part}"
@@ -52,7 +87,70 @@ jobs:
               desc = attachable["minecraft:attachable"]["description"]
               assert desc["identifier"] == item_id
               geom = desc["geometry"]["default"]
+              assert geom == f"geometry.mark2.v11_2.{part}", f"Wrong v11.2 geometry for {part}: {geom}"
+              for material_name in ("arc", "graphite"):
+                  assert material_name in desc["materials"], f"Missing attachable material {material_name}: {part}"
+                  assert material_name in desc["textures"], f"Missing attachable texture {material_name}: {part}"
               assert geom in geometry_ids, f"Missing geometry: {geom}"
+
+          # Validate each armor-slot animation against the bones in that slot geometry.
+          slot_geometry = {
+              item["description"]["identifier"]: item
+              for item in geometry["minecraft:geometry"]
+          }
+          movement_controller_id = "controller.animation.mark2.armor_movement"
+          controller_data = load(rp / "animation_controllers/mark2.animation_controllers.json")
+          controller = controller_data["animation_controllers"][movement_controller_id]
+          assert {"idle", "walking", "sprinting"} <= set(controller["states"])
+          expected_state_aliases = {"idle": "idle", "walking": "walk", "sprinting": "sprint"}
+          for part in ("helmet", "chestplate", "leggings", "boots"):
+              slot_id = f"geometry.mark2.v11_2.{part}"
+              slot_bones = {bone["name"] for bone in slot_geometry[slot_id]["bones"]}
+              slot_animation_data = load(rp / f"animations/mark2_{part}.animation.json")
+              slot_animations = slot_animation_data["animations"]
+              desc = load(rp / f"attachables/mark2_{part}.json")["minecraft:attachable"]["description"]
+              for state, alias in expected_state_aliases.items():
+                  animation_id = f"animation.mark2.{part}.{alias}"
+                  assert animation_id in slot_animations, f"Missing slot animation: {animation_id}"
+                  unknown = set(slot_animations[animation_id].get("bones", {})) - slot_bones
+                  assert not unknown, f"{part}/{alias} targets missing bones: {sorted(unknown)}"
+                  assert desc["animations"].get(alias) == animation_id, f"{part} alias mismatch: {alias}"
+                  assert alias in controller["states"][state]["animations"], f"Controller does not play {alias}"
+              assert desc["animations"].get("movement") == movement_controller_id
+              assert "movement" in desc.get("scripts", {}).get("animate", [])
+
+          # Helmet faceplate opens while sneaking and closes after the player stands.
+          helmet_desc = load(rp / "attachables/mark2_helmet.json")["minecraft:attachable"]["description"]
+          helmet_clips = load(rp / "animations/mark2_helmet.animation.json")["animations"]
+          helmet_controller = controller_data["animation_controllers"]["controller.animation.mark2.helmet_faceplate"]
+          helmet_slot_bones = {item["name"] for item in slot_geometry["geometry.mark2.v11_2.helmet"]["bones"]}
+          for alias in ("faceplate_open", "faceplate_open_hold", "faceplate_close"):
+              animation_id = f"animation.mark2.helmet.{alias}"
+              assert animation_id in helmet_clips, f"Missing helmet clip: {animation_id}"
+              unknown = set(helmet_clips[animation_id].get("bones", {})) - helmet_slot_bones
+              assert not unknown, f"Helmet clip {alias} targets unknown bones: {sorted(unknown)}"
+              assert helmet_desc["animations"].get(alias) == animation_id
+          assert helmet_desc["animations"].get("faceplate_controller") == "controller.animation.mark2.helmet_faceplate"
+          assert "faceplate_controller" in helmet_desc.get("scripts", {}).get("animate", [])
+          assert {"closed", "opening", "open", "closing"} <= set(helmet_controller["states"])
+
+          # Catch exact duplicate cube definitions across the four equipment slots.
+          cube_signatures = set()
+          for model in geometry["minecraft:geometry"]:
+              for bone in model["bones"]:
+                  for cube in bone.get("cubes", []):
+                      signature = (
+                          bone["name"],
+                          tuple(cube["origin"]),
+                          tuple(cube["size"]),
+                          json.dumps(cube.get("uv"), sort_keys=True),
+                          tuple(cube.get("pivot", [])),
+                          tuple(cube.get("rotation", [])),
+                      )
+                      assert signature not in cube_signatures, (
+                          f"Duplicate cube definition across armor slots: {model['description']['identifier']} / {bone['name']}"
+                      )
+                      cube_signatures.add(signature)
 
           for path in rp.rglob("*.json"):
               load(path)
@@ -62,13 +160,22 @@ jobs:
           required = [
               rp / "textures/entity/mark2_titanium.png",
               rp / "textures/entity/mark2_arc_cyan.png",
+              rp / "textures/entity/mark2_helmet_inner_graphite.png",
               rp / "textures/item_texture.json",
+              rp / "models/entity/mark2_v11_2_armor.geo.json",
               rp / "models/entity/mark2_armor.geo.json",
+              rp / "models/entity/mark2.geo.json",
+              rp / "animations/mark2.animation.json",
+              rp / "animations/mark2_helmet.animation.json",
+              rp / "animations/mark2_chestplate.animation.json",
+              rp / "animations/mark2_leggings.animation.json",
+              rp / "animations/mark2_boots.animation.json",
+              rp / "animation_controllers/mark2.animation_controllers.json",
           ]
           for path in required:
               assert path.is_file() and path.stat().st_size > 0, f"Missing: {path}"
 
-          print("Bedrock manifests, JSON files, armor item IDs, attachables and geometry references: OK")
+          print("Four v11.2 slot geos, per-face materials, items, attachables, 461 clips and 54 animation bones: OK")
           PY
 
       - name: Package Resource Pack

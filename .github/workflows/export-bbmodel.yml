@@ -1,32 +1,51 @@
-name: Export original Mark II Blockbench model
+name: Export Mark II Blockbench source models
+
 on:
   push:
     paths:
+      - "mark2_v11_2_animation_v3_1_recovered.bbmodel"
       - "models/mark2_core.bbmodel"
+      - "models/mark2_core_review.bbmodel"
       - ".github/workflows/export-bbmodel.yml"
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   export:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Blockbench source
+      - name: Verify Blockbench Bedrock source files
         run: |
           python - <<'PY'
           import json
-          p = "models/mark2_core.bbmodel"
-          with open(p, encoding="utf-8") as f:
-              m = json.load(f)
-          assert m["meta"]["format_version"] == "5.0"
-          assert m["meta"]["model_format"] == "bedrock"
-          assert len(m["elements"]) > 0
-          print("Valid Blockbench Bedrock model:", len(m["elements"]), "elements")
+          from pathlib import Path
+
+          paths = [
+              Path("mark2_v11_2_animation_v3_1_recovered.bbmodel"),
+              Path("models/mark2_core.bbmodel"),
+              Path("models/mark2_core_review.bbmodel"),
+          ]
+          for path in paths:
+              with path.open(encoding="utf-8") as f:
+                  model = json.load(f)
+              assert model["meta"]["format_version"] == "5.0", path
+              assert model["meta"]["model_format"] == "bedrock", path
+              assert len(model.get("elements", [])) > 0, path
+              print(f"Valid Blockbench Bedrock source: {path} ({len(model['elements'])} elements)")
+
+          integrated = json.loads(paths[0].read_text(encoding="utf-8"))
+          assert len(integrated.get("animations", [])) == 461, "Integrated source must retain all 461 animation clips"
+          assert len(integrated.get("elements", [])) == 225, "Integrated source cube count changed; review before packaging"
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: Mark-II-Original-BBModel
-          path: models/mark2_core.bbmodel
+          name: Mark-II-Blockbench-Source-v11.2
+          path: |
+            mark2_v11_2_animation_v3_1_recovered.bbmodel
+            models/mark2_core.bbmodel
+            models/mark2_core_review.bbmodel
           if-no-files-found: error
           retention-days: 30

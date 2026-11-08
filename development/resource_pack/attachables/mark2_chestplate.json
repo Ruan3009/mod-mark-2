@@ -5,21 +5,34 @@
       "identifier": "mark2:mark2_chestplate",
       "materials": {
         "default": "armor",
-        "enchanted": "armor_enchanted"
+        "enchanted": "armor_enchanted",
+        "arc": "entity_emissive_alpha_one_sided",
+        "graphite": "armor"
       },
       "textures": {
         "default": "textures/entity/mark2_titanium",
-        "enchanted": "textures/misc/enchanted_actor_glint"
+        "enchanted": "textures/misc/enchanted_actor_glint",
+        "arc": "textures/entity/mark2_arc_cyan",
+        "graphite": "textures/entity/mark2_helmet_inner_graphite"
       },
       "geometry": {
-        "default": "geometry.mark2.chestplate"
+        "default": "geometry.mark2.v11_2.chestplate"
       },
       "scripts": {
-        "parent_setup": "v.chest_layer_visible = false;"
+        "parent_setup": "v.chest_layer_visible = false;",
+        "animate": [
+          "movement"
+        ]
       },
       "render_controllers": [
         "controller.render.armor.v2"
-      ]
+      ],
+      "animations": {
+        "idle": "animation.mark2.chestplate.idle",
+        "walk": "animation.mark2.chestplate.walk",
+        "sprint": "animation.mark2.chestplate.sprint",
+        "movement": "controller.animation.mark2.armor_movement"
+      }
     }
   }
 }
