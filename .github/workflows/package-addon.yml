@@ -41,6 +41,21 @@ jobs:
 
           rp_manifest = load(rp / "manifest.json")
           bp_manifest = load(bp / "manifest.json")
+          expected_pack_version = [1, 0, 4]
+          assert rp_manifest["header"]["version"] == expected_pack_version
+          assert bp_manifest["header"]["version"] == expected_pack_version
+          script_modules = [m for m in bp_manifest["modules"] if m.get("type") == "script"]
+          assert len(script_modules) == 1, "Expected exactly one diagnostic script module"
+          assert script_modules[0].get("language") == "javascript"
+          assert script_modules[0].get("entry") == "scripts/main.js"
+          script_dependencies = {
+              d.get("module_name"): d.get("version")
+              for d in bp_manifest.get("dependencies", [])
+              if d.get("module_name")
+          }
+          assert script_dependencies.get("@minecraft/server") == "2.0.0"
+          assert script_dependencies.get("@minecraft/server-ui") == "2.0.0"
+          assert (bp / "scripts/main.js").is_file(), "Missing diagnostic script entry"
           assert rp_manifest["header"]["uuid"] != bp_manifest["header"]["uuid"]
           assert bp_manifest["dependencies"][0]["uuid"] == rp_manifest["header"]["uuid"]
           expected_min_engine = [1, 26, 10]
@@ -145,6 +160,10 @@ jobs:
               geom = desc["geometry"]["default"]
               assert geom == f"geometry.mark2.v11_2.{part}", f"Wrong v11.2 geometry for {part}: {geom}"
               assert geom in geometry_ids, f"Missing geometry: {geom}"
+
+          diagnostic_book = load(bp / "items/diagnostic_book.json")
+          assert diagnostic_book["minecraft:item"]["description"]["identifier"] == "mark2:diagnostic_book"
+          assert diagnostic_book["minecraft:item"]["components"]["minecraft:max_stack_size"] == 1
 
           # Clean implementation baseline: animations remain preserved in the RP,
           # but are intentionally not bound to attachables until static armor rendering
