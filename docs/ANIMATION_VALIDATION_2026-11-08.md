@@ -62,4 +62,4 @@ O Blockbench renderizou as vistas frontal, traseira e três-quartos da fonte int
 
 ## Estado
 
-Nenhuma geometria ou animação foi alterada nesta auditoria. A fonte original foi preservada. Este documento registra problemas reais encontrados no Blockbench para orientar a próxima rodada de edição, sem declarar correções que ainda não foram feitas.
+Nenhuma geometria ou animação foi alterada dentro da fonte .bbmodel. Em uma revisão posterior, a exportação JSON separada por slots recebeu uma correção controlada: 63 cubos duplicados do torso foram removidos das geometrias de leggings e botas, preservando os bones e pivôs. A fonte original permaneceu intacta. Este documento registra os avisos de animação que ainda precisam de revisão.
