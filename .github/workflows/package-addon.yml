@@ -93,6 +93,50 @@ jobs:
                   assert material_name in desc["textures"], f"Missing attachable texture {material_name}: {part}"
               assert geom in geometry_ids, f"Missing geometry: {geom}"
 
+          # Validate each armor-slot animation against the bones in that slot geometry.
+          slot_geometry = {
+              item["description"]["identifier"]: item
+              for item in geometry["minecraft:geometry"]
+          }
+          movement_controller_id = "controller.animation.mark2.armor_movement"
+          controller_data = load(rp / "animation_controllers/mark2.animation_controllers.json")
+          controller = controller_data["animation_controllers"][movement_controller_id]
+          assert {"idle", "walking", "sprinting"} <= set(controller["states"])
+          expected_state_aliases = {"idle": "idle", "walking": "walk", "sprinting": "sprint"}
+          for part in ("helmet", "chestplate", "leggings", "boots"):
+              slot_id = f"geometry.mark2.v11_2.{part}"
+              slot_bones = {bone["name"] for bone in slot_geometry[slot_id]["bones"]}
+              slot_animation_data = load(rp / f"animations/mark2_{part}.animation.json")
+              slot_animations = slot_animation_data["animations"]
+              desc = load(rp / f"attachables/mark2_{part}.json")["minecraft:attachable"]["description"]
+              for state, alias in expected_state_aliases.items():
+                  animation_id = f"animation.mark2.{part}.{alias}"
+                  assert animation_id in slot_animations, f"Missing slot animation: {animation_id}"
+                  unknown = set(slot_animations[animation_id].get("bones", {})) - slot_bones
+                  assert not unknown, f"{part}/{alias} targets missing bones: {sorted(unknown)}"
+                  assert desc["animations"].get(alias) == animation_id, f"{part} alias mismatch: {alias}"
+                  assert alias in controller["states"][state]["animations"], f"Controller does not play {alias}"
+              assert desc["animations"].get("movement") == movement_controller_id
+              assert "movement" in desc.get("scripts", {}).get("animate", [])
+          
+          # Catch exact duplicate cube definitions across the four equipment slots.
+          cube_signatures = set()
+          for model in geometry["minecraft:geometry"]:
+              for bone in model["bones"]:
+                  for cube in bone.get("cubes", []):
+                      signature = (
+                          bone["name"],
+                          tuple(cube["origin"]),
+                          tuple(cube["size"]),
+                          json.dumps(cube.get("uv"), sort_keys=True),
+                          tuple(cube.get("pivot", [])),
+                          tuple(cube.get("rotation", [])),
+                      )
+                      assert signature not in cube_signatures, (
+                          f"Duplicate cube definition across armor slots: {model['description']['identifier']} / {bone['name']}"
+                      )
+                      cube_signatures.add(signature)
+
           for path in rp.rglob("*.json"):
               load(path)
           for path in bp.rglob("*.json"):
@@ -107,6 +151,11 @@ jobs:
               rp / "models/entity/mark2_armor.geo.json",
               rp / "models/entity/mark2.geo.json",
               rp / "animations/mark2.animation.json",
+              rp / "animations/mark2_helmet.animation.json",
+              rp / "animations/mark2_chestplate.animation.json",
+              rp / "animations/mark2_leggings.animation.json",
+              rp / "animations/mark2_boots.animation.json",
+              rp / "animation_controllers/mark2.animation_controllers.json",
           ]
           for path in required:
               assert path.is_file() and path.stat().st_size > 0, f"Missing: {path}"
