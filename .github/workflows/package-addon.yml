@@ -40,11 +40,22 @@ jobs:
           assert rp_manifest["header"]["uuid"] != bp_manifest["header"]["uuid"]
           assert bp_manifest["dependencies"][0]["uuid"] == rp_manifest["header"]["uuid"]
 
-          geometry = load(rp / "models/entity/mark2_armor.geo.json")
+          geometry = load(rp / "models/entity/mark2_v11_2_armor.geo.json")
           geometry_ids = {
               item["description"]["identifier"]
               for item in geometry["minecraft:geometry"]
           }
+          expected_geometry_ids = {f"geometry.mark2.v11_2.{part}" for part in ("helmet", "chestplate", "leggings", "boots")}
+          assert geometry_ids == expected_geometry_ids, f"Unexpected v11.2 slot geometries: {sorted(geometry_ids)}"
+
+          # Every non-metal material used by v11.2 faces must have a named slot material.
+          for model in geometry["minecraft:geometry"]:
+              for bone in model["bones"]:
+                  for cube in bone.get("cubes", []):
+                      for face in cube.get("uv", {}).values():
+                          material_name = face.get("material_instance")
+                          if material_name:
+                              assert material_name in ("arc", "graphite"), f"Unknown material instance: {material_name}"
 
           # Confirm the recovered v11.2 full rig and its animation catalog remain aligned.
           full_geometry = load(rp / "models/entity/mark2.geo.json")
@@ -76,6 +87,10 @@ jobs:
               desc = attachable["minecraft:attachable"]["description"]
               assert desc["identifier"] == item_id
               geom = desc["geometry"]["default"]
+              assert geom == f"geometry.mark2.v11_2.{part}", f"Wrong v11.2 geometry for {part}: {geom}"
+              for material_name in ("arc", "graphite"):
+                  assert material_name in desc["materials"], f"Missing attachable material {material_name}: {part}"
+                  assert material_name in desc["textures"], f"Missing attachable texture {material_name}: {part}"
               assert geom in geometry_ids, f"Missing geometry: {geom}"
 
           for path in rp.rglob("*.json"):
@@ -86,7 +101,9 @@ jobs:
           required = [
               rp / "textures/entity/mark2_titanium.png",
               rp / "textures/entity/mark2_arc_cyan.png",
+              rp / "textures/entity/mark2_helmet_inner_graphite.png",
               rp / "textures/item_texture.json",
+              rp / "models/entity/mark2_v11_2_armor.geo.json",
               rp / "models/entity/mark2_armor.geo.json",
               rp / "models/entity/mark2.geo.json",
               rp / "animations/mark2.animation.json",
@@ -94,7 +111,7 @@ jobs:
           for path in required:
               assert path.is_file() and path.stat().st_size > 0, f"Missing: {path}"
 
-          print("Legacy attachables, v11.2 full geometry, 461 animation clips and bone references: OK")
+          print("Four v11.2 slot geos, per-face materials, items, attachables, 461 clips and 54 animation bones: OK")
           PY
 
       - name: Package Resource Pack
