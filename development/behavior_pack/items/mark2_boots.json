@@ -1,15 +1,19 @@
 {
-  "format_version": "1.20.30",
+  "format_version": "1.26.30",
   "minecraft:item": {
     "description": {
       "identifier": "mark2:mark2_boots",
       "menu_category": {
         "category": "equipment",
-        "group": "minecraft:itemGroup.name.boots"
+        "group": "itemGroup.name.boots"
       }
     },
     "components": {
-      "minecraft:icon": "mark2:mark2_boots",
+      "minecraft:icon": {
+        "textures": {
+          "default": "mark2_boots"
+        }
+      },
       "minecraft:max_stack_size": 1,
       "minecraft:wearable": {
         "slot": "slot.armor.feet",
