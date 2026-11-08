@@ -16,12 +16,21 @@
       },
       "bones": [
         {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "name": "waist",
           "pivot": [
             0,
             12,
             0
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "body",
@@ -3004,6 +3013,69 @@
           ]
         },
         {
+          "name": "hat",
+          "parent": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "leftArm",
+          "parent": "body",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "leftItem",
+          "parent": "leftArm",
+          "pivot": [
+            6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "rightArm",
+          "parent": "body",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightItem",
+          "parent": "rightArm",
+          "pivot": [
+            -6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "leftLeg",
+          "parent": "root",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "rightLeg",
+          "parent": "root",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        },
+        {
           "name": "faceplate_hinge",
           "parent": "head",
           "pivot": [
@@ -4721,12 +4793,21 @@
       },
       "bones": [
         {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "name": "waist",
           "pivot": [
             0,
             12,
             0
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "body",
@@ -9314,6 +9395,78 @@
           ]
         },
         {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "hat",
+          "parent": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "leftArm",
+          "parent": "body",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "leftItem",
+          "parent": "leftArm",
+          "pivot": [
+            6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "rightArm",
+          "parent": "body",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightItem",
+          "parent": "rightArm",
+          "pivot": [
+            -6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "leftLeg",
+          "parent": "root",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "rightLeg",
+          "parent": "root",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        },
+        {
           "name": "left_back_brake_hinge",
           "parent": "body",
           "pivot": [
@@ -9589,15 +9742,6 @@
             0,
             22.136999999999997,
             -3
-          ]
-        },
-        {
-          "name": "leftArm",
-          "parent": "body",
-          "pivot": [
-            5,
-            22,
-            0
           ]
         },
         {
@@ -11537,15 +11681,6 @@
             5.9,
             12.45,
             -0.07499999999999996
-          ]
-        },
-        {
-          "name": "rightArm",
-          "parent": "body",
-          "pivot": [
-            -5,
-            22,
-            0
           ]
         },
         {
@@ -13504,12 +13639,21 @@
       },
       "bones": [
         {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "name": "waist",
           "pivot": [
             0,
             12,
             0
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "body",
@@ -13521,10 +13665,73 @@
           ]
         },
         {
-          "name": "leftLeg",
+          "name": "head",
           "parent": "body",
           "pivot": [
-            2,
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "hat",
+          "parent": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "leftArm",
+          "parent": "body",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "leftItem",
+          "parent": "leftArm",
+          "pivot": [
+            6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "rightArm",
+          "parent": "body",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightItem",
+          "parent": "rightArm",
+          "pivot": [
+            -6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "leftLeg",
+          "parent": "root",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "rightLeg",
+          "parent": "root",
+          "pivot": [
+            -1.9,
             12,
             0
           ]
@@ -15075,15 +15282,6 @@
             1.95,
             3.625,
             -2.4
-          ]
-        },
-        {
-          "name": "rightLeg",
-          "parent": "body",
-          "pivot": [
-            -2,
-            12,
-            0
           ]
         },
         {
@@ -16651,12 +16849,21 @@
       },
       "bones": [
         {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "name": "waist",
           "pivot": [
             0,
             12,
             0
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "body",
@@ -16668,10 +16875,73 @@
           ]
         },
         {
-          "name": "leftLeg",
+          "name": "head",
           "parent": "body",
           "pivot": [
-            2,
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "hat",
+          "parent": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "leftArm",
+          "parent": "body",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "leftItem",
+          "parent": "leftArm",
+          "pivot": [
+            6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "rightArm",
+          "parent": "body",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightItem",
+          "parent": "rightArm",
+          "pivot": [
+            -6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "leftLeg",
+          "parent": "root",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "rightLeg",
+          "parent": "root",
+          "pivot": [
+            -1.9,
             12,
             0
           ]
@@ -17064,15 +17334,6 @@
             2,
             2.515,
             -1.37
-          ]
-        },
-        {
-          "name": "rightLeg",
-          "parent": "body",
-          "pivot": [
-            -2,
-            12,
-            0
           ]
         },
         {
