@@ -11,16 +11,9 @@
     "components": {
       "minecraft:icon": "mark2:mark2_helmet",
       "minecraft:max_stack_size": 1,
-      "minecraft:enchantable": {
-        "slot": "armor_head",
-        "value": 10
-      },
       "minecraft:wearable": {
         "slot": "slot.armor.head",
         "protection": 3
-      },
-      "minecraft:durability": {
-        "max_durability": 363
       },
       "minecraft:tags": {
         "tags": [
