@@ -32,7 +32,7 @@ Uma prévia frontal foi renderizada pelo Blockbench. Isso não substitui testes 
 
 ## Animações
 
-O JSON exportado contém 461 clipes. Os 54 nomes de bones usados pelo catálogo também existem na geometria unificada. A validação temporal densa das 461 animações excedeu o limite de execução desta sessão; portanto, a biblioteca está confirmada estruturalmente, mas não integralmente validada em movimento.
+O JSON exportado contém 461 clipes. Os 54 nomes de bones usados pelo catálogo também existem na geometria unificada. A validação amostrada a 8 fps encontrou 0 erros e 23 avisos de partes atravessando o plano do chão, sobretudo em animações de pouso, recuperação, resgate e montagem. Nenhum animator aponta para bone inexistente e não foram encontrados keyframes fora da duração ou colisões temporais. A lista completa e as prioridades de correção estão em [docs/ANIMATION_VALIDATION_2026-11-08.md](docs/ANIMATION_VALIDATION_2026-11-08.md).
 
 ## Pacotes e compatibilidade
 
