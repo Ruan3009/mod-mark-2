@@ -1,9 +1,9 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Iron Man Mark II - Behavior",
-    "description": "Itens equipáveis da armadura Mark II.",
-    "uuid": "f6adcb31-51f7-4e7d-a0bc-6ec6ccf57c11",
+    "name": "Iron Man Mark II — Behavior Pack",
+    "description": "Itens e comportamento da armadura Iron Man Mark II.",
+    "uuid": "a7c3e5f9-1d42-4b68-9e20-5f81a6d3c947",
     "version": [
       1,
       0,
@@ -11,14 +11,14 @@
     ],
     "min_engine_version": [
       1,
-      20,
-      30
+      26,
+      10
     ]
   },
   "modules": [
     {
       "type": "data",
-      "uuid": "ad44d5be-4d77-47b5-96c7-0d16fbd9d3e0",
+      "uuid": "e2b8d4a6-7c13-49f0-b582-3a6d1e9c7054",
       "version": [
         1,
         0,
@@ -28,7 +28,7 @@
   ],
   "dependencies": [
     {
-      "uuid": "7bdf2b3c-4a26-4a43-9e9a-0e2a7b7c1122",
+      "uuid": "d4f6b27a-8c31-4e5a-9f12-6a73c8e20b41",
       "version": [
         1,
         0,
