@@ -39,6 +39,9 @@ jobs:
           bp_manifest = load(bp / "manifest.json")
           assert rp_manifest["header"]["uuid"] != bp_manifest["header"]["uuid"]
           assert bp_manifest["dependencies"][0]["uuid"] == rp_manifest["header"]["uuid"]
+          expected_min_engine = [1, 26, 10]
+          assert rp_manifest["header"]["min_engine_version"] == expected_min_engine
+          assert bp_manifest["header"]["min_engine_version"] == expected_min_engine
 
           geometry = load(rp / "models/entity/mark2_v11_2_armor.geo.json")
           geometry_ids = {
