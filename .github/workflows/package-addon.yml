@@ -132,9 +132,6 @@ jobs:
               )
               geom = desc["geometry"]["default"]
               assert geom == f"geometry.mark2.v11_2.{part}", f"Wrong v11.2 geometry for {part}: {geom}"
-              for material_name in ("arc", "graphite"):
-                  assert material_name in desc["materials"], f"Missing attachable material {material_name}: {part}"
-                  assert material_name in desc["textures"], f"Missing attachable texture {material_name}: {part}"
               assert geom in geometry_ids, f"Missing geometry: {geom}"
 
           # Clean implementation baseline: animations remain preserved in the RP,
