@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - audit/v11-2-integration-2026-11-08
+      - fix/animation-ground-sink-2026-11-08
     paths:
       - "development/**"
       - ".github/workflows/package-addon.yml"
@@ -20,6 +21,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Correct and validate animation ground contact
+        run: python scripts/fix_animation_ground_sink.py
 
       - name: Validate Bedrock pack metadata and references
         run: |
@@ -189,6 +193,9 @@ jobs:
           cd development/behavior_pack
           zip -qr ../../dist/staging/Mark_II_Behavior.mcpack .
 
+      - name: Include corrected Blockbench source
+        run: cp mark2_v11_2_animation_v3_1_recovered.bbmodel dist/Mark_II_Blockbench_Model_v11_2_ground_fixed.bbmodel
+
       - name: Assemble installable MCAddon
         run: |
           cd dist/staging
@@ -215,5 +222,6 @@ jobs:
             dist/Iron_Man_Mark_II_Test.mcaddon
             dist/LEIA-ME.txt
             dist/SHA256SUMS.txt
+            dist/Mark_II_Blockbench_Model_v11_2_ground_fixed.bbmodel
           if-no-files-found: error
           retention-days: 30

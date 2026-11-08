@@ -38,7 +38,9 @@ Uma prévia frontal foi renderizada pelo Blockbench. Isso não substitui testes 
 
 ## Animações
 
-A biblioteca completa contém 461 clipes e mantém referências aos 54 bones do rig unificado. Para a armadura vestível, foram extraídos 3 ciclos por slot (idle, walk e sprint), com bones filtrados e remapeados para as geometrias equipáveis. O controlador escolhe o ciclo conforme `query.is_moving` e `query.is_sprinting`. A validação amostrada a 8 fps da biblioteca completa encontrou 0 erros e 23 avisos de partes atravessando o plano do chão, sobretudo em animações de pouso, recuperação, resgate e montagem. Nenhum animator aponta para bone inexistente e não foram encontrados keyframes fora da duração ou colisões temporais. A lista completa e as prioridades de correção estão em [docs/ANIMATION_VALIDATION_2026-11-08.md](docs/ANIMATION_VALIDATION_2026-11-08.md).
+A biblioteca completa mantém os 461 clipes e os 54 bones. A branch de correção trata os 23 avisos de *ground-sink* da auditoria inicial por meio de um script repetível executado no build: deslocamentos negativos do osso `root` deixam de empurrar a armadura para baixo do plano das solas; as descidas terminam no chão; rotações e flexões dos membros são preservadas; e, em `assembly_sequence`, as pernas entram pelos lados em vez de surgirem debaixo do piso.
+
+O script faz uma amostragem geométrica independente a 24 fps, percorrendo os 225 cubos e as 23 animações afetadas, e interrompe o build se encontrar pontos abaixo de `y=0`. Também sincroniza a fonte Blockbench com o JSON Bedrock. O artefato do build inclui o `.bbmodel` corrigido. A validação oficial do Blockbench ainda precisa ser repetida quando o MCP estiver disponível; isso não substitui a revisão visual nem o teste no Minecraft.
 
 ## Pacotes e compatibilidade
 

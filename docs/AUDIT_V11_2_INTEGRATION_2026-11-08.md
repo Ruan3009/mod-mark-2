@@ -71,9 +71,11 @@ A checagem estrutural confirmou que os três clipes usam apenas o bone faceplate
 
 - A exportação Bedrock contém 461 clipes.
 - 54 nomes de bones aparecem no catálogo e todos existem na geometria unificada.
-- Validação amostrada a 8 fps: 0 erros e 23 avisos de partes atravessando o plano do chão.
-- Não foram encontrados animators apontando para bones inexistentes, keyframes fora da duração ou colisões temporais.
-- Os 23 avisos estão detalhados em ANIMATION_VALIDATION_2026-11-08.md.
+- A auditoria inicial do Blockbench, amostrada a 8 fps, encontrou 0 erros e 23 avisos de `ground_sink`.
+- A branch de correção acrescenta o script `scripts/fix_animation_ground_sink.py`, que corrige os keyframes na cópia de build da fonte e sincroniza a exportação Bedrock.
+- O script percorre os 225 cubos a 24 fps nas 23 animações afetadas e interrompe o build se encontrar pontos abaixo de `y=0`.
+- Mantém 461 clipes, 54 bones/grupos e 225 cubos; preserva rotações das articulações e move as pernas lateralmente na sequência de montagem.
+- A validação oficial do Blockbench ainda precisa ser repetida; a conexão MCP ficou indisponível durante esta revisão.
 
 A validação amostrada não equivale a inspeção visual de cada animação nem a teste no jogo.
 
@@ -91,11 +93,11 @@ A validação amostrada não equivale a inspeção visual de cada animação nem
 
 1. Revisar o alinhamento das quatro geometrias no esqueleto do jogador.
 2. Ligar seletivamente as animações úteis aos attachables e criar controladores/condições.
-3. Revisar os avisos de geometria e as 23 ocorrências de ground-sink.
+3. Revisar visualmente as 23 animações corrigidas e os 20 avisos de geometria; repetir a validação oficial de animações no Blockbench.
 4. Gerar novo pacote após cada integração de animação e validar JSON, referências e manifests.
 5. Testar no Bedrock Android quando houver ambiente disponível.
 6. Só então avançar para voo, propulsores e efeitos.
 
 ## Estado
 
-A fonte .bbmodel original foi preservada sem alterações. A correção foi aplicada à exportação JSON separada por slots, na branch de auditoria. O build automatizado passou, mas a armadura ainda não foi testada dentro do Minecraft e não deve ser declarada pronta para uso.
+A fonte .bbmodel original permanece preservada no repositório. Na branch de correção, um script aplica os keyframes corrigidos à cópia de build da fonte integrada e sincroniza o JSON Bedrock; o artefato de build inclui o .bbmodel corrigido. A verificação geométrica independente é executada no CI, mas a validação oficial do Blockbench e o teste dentro do Minecraft Android ainda estão pendentes.
