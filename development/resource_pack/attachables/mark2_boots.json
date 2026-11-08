@@ -19,11 +19,20 @@
         "default": "geometry.mark2.v11_2.boots"
       },
       "scripts": {
-        "parent_setup": "v.boot_layer_visible = false;"
+        "parent_setup": "v.boot_layer_visible = false;",
+        "animate": [
+          "movement"
+        ]
       },
       "render_controllers": [
         "controller.render.armor.v2"
-      ]
+      ],
+      "animations": {
+        "idle": "animation.mark2.boots.idle",
+        "walk": "animation.mark2.boots.walk",
+        "sprint": "animation.mark2.boots.sprint",
+        "movement": "controller.animation.mark2.armor_movement"
+      }
     }
   }
 }
