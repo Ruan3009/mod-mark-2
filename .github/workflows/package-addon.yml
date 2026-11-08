@@ -118,7 +118,23 @@ jobs:
                   assert alias in controller["states"][state]["animations"], f"Controller does not play {alias}"
               assert desc["animations"].get("movement") == movement_controller_id
               assert "movement" in desc.get("scripts", {}).get("animate", [])
-          
+
+          # Helmet faceplate opens while sneaking and closes after the player stands.
+          helmet_desc = load(rp / "attachables/mark2_helmet.json")["minecraft:attachable"]["description"]
+          helmet_clips = load(rp / "animations/mark2_helmet.animation.json")["animations"]
+          helmet_controller = controller_data["animation_controllers"]["controller.animation.mark2.helmet_faceplate"]
+          for alias in ("faceplate_open", "faceplate_open_hold", "faceplate_close"):
+              animation_id = f"animation.mark2.helmet.{alias}"
+              assert animation_id in helmet_clips, f"Missing helmet clip: {animation_id}"
+              assert set(helmet_clips[animation_id].get("bones", {})) <= slot_geometry["geometry.mark2.v11_2.helmet"]["bones"] and all(
+                  bone in {item["name"] for item in slot_geometry["geometry.mark2.v11_2.helmet"]["bones"]}
+                  for bone in helmet_clips[animation_id].get("bones", {})
+              ), f"Helmet clip {alias} targets an unknown bone"
+              assert helmet_desc["animations"].get(alias) == animation_id
+          assert helmet_desc["animations"].get("faceplate_controller") == "controller.animation.mark2.helmet_faceplate"
+          assert "faceplate_controller" in helmet_desc.get("scripts", {}).get("animate", [])
+          assert {"closed", "opening", "open", "closing"} <= set(helmet_controller["states"])
+
           # Catch exact duplicate cube definitions across the four equipment slots.
           cube_signatures = set()
           for model in geometry["minecraft:geometry"]:
