@@ -19,11 +19,20 @@
         "default": "geometry.mark2.v11_2.chestplate"
       },
       "scripts": {
-        "parent_setup": "v.chest_layer_visible = false;"
+        "parent_setup": "v.chest_layer_visible = false;",
+        "animate": [
+          "movement"
+        ]
       },
       "render_controllers": [
         "controller.render.armor.v2"
-      ]
+      ],
+      "animations": {
+        "idle": "animation.mark2.chestplate.idle",
+        "walk": "animation.mark2.chestplate.walk",
+        "sprint": "animation.mark2.chestplate.sprint",
+        "movement": "controller.animation.mark2.armor_movement"
+      }
     }
   }
 }
