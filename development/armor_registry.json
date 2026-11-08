@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "description": "Single source of truth for all modular wearable armor sets.",
+  "sets": [
+    {
+      "key": "mark2",
+      "namespace": "mark2",
+      "item_prefix": "mark2",
+      "display_name": "Iron Man Mark II",
+      "texture": "textures/entity/mark2_titanium",
+      "enchanted_texture": "textures/misc/enchanted_actor_glint",
+      "geometry_file": "models/entity/mark2_v11_2_armor.geo.json",
+      "render_controller": "controller.render.armor.v2",
+      "parts": [
+        {
+          "part": "helmet",
+          "slot": "slot.armor.head",
+          "layer_variable": "helmet_layer_visible",
+          "protection": 3,
+          "geometry": "geometry.mark2.v11_2.helmet",
+          "icon_key": "mark2_helmet",
+          "icon_texture": "textures/entity/mark2_titanium",
+          "menu_group": "itemGroup.name.helmet",
+          "bindings": {
+            "head": "'head'"
+          }
+        },
+        {
+          "part": "chestplate",
+          "slot": "slot.armor.chest",
+          "layer_variable": "chest_layer_visible",
+          "protection": 8,
+          "geometry": "geometry.mark2.v11_2.chestplate",
+          "icon_key": "mark2_chestplate",
+          "icon_texture": "textures/entity/mark2_titanium",
+          "menu_group": "itemGroup.name.chestplate",
+          "bindings": {
+            "body": "'body'",
+            "leftArm": "'leftarm'",
+            "rightArm": "'rightarm'"
+          }
+        },
+        {
+          "part": "leggings",
+          "slot": "slot.armor.legs",
+          "layer_variable": "leg_layer_visible",
+          "protection": 6,
+          "geometry": "geometry.mark2.v11_2.leggings",
+          "icon_key": "mark2_leggings",
+          "icon_texture": "textures/entity/mark2_titanium",
+          "menu_group": "itemGroup.name.leggings",
+          "bindings": {
+            "leftLeg": "'leftleg'",
+            "rightLeg": "'rightleg'"
+          }
+        },
+        {
+          "part": "boots",
+          "slot": "slot.armor.feet",
+          "layer_variable": "boot_layer_visible",
+          "protection": 3,
+          "geometry": "geometry.mark2.v11_2.boots",
+          "icon_key": "mark2_boots",
+          "icon_texture": "textures/entity/mark2_titanium",
+          "menu_group": "itemGroup.name.boots",
+          "bindings": {
+            "leftLeg": "'leftleg'",
+            "rightLeg": "'rightleg'"
+          }
+        }
+      ]
+    }
+  ]
+}
