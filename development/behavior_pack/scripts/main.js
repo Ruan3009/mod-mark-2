@@ -102,12 +102,22 @@ function renderReport(player, results) {
     .title("Diagnóstico Mark II")
     .body(lines.join("\n"))
     .button("Executar diagnóstico novamente")
-    .button("Fechar");
+    .button("Fechar")
+    .button("Enviar relatório no chat");
 
   form.show(player).then((response) => {
     if (response.canceled) return;
     if (response.selection === 0) {
       renderReport(player, runChecks(player, { typeId: DIAGNOSTIC_BOOK }));
+      return;
+    }
+    if (response.selection === 2) {
+      player.sendMessage("§6===== RELATÓRIO DE DIAGNÓSTICO MARK II =====");
+      for (const entry of results) {
+        const status = entry.ok === true ? "[OK]" : entry.ok === false ? "[FALHOU]" : "[VERIFICAR]";
+        player.sendMessage(status + " " + entry.label + " — " + entry.detail);
+      }
+      player.sendMessage("§6===== FIM DO RELATÓRIO =====");
     }
   }).catch((error) => {
     player.sendMessage("§c[Mark II] Não foi possível abrir o menu: " + String(error));
