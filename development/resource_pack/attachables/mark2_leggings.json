@@ -25,7 +25,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.armor.v2"
+        "controller.render.mark2.armor"
       ],
       "animations": {
         "idle": "animation.mark2.leggings.idle",
