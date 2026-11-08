@@ -949,7 +949,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "east": {
                   "uv": [
@@ -959,7 +960,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "south": {
                   "uv": [
@@ -969,7 +971,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "west": {
                   "uv": [
@@ -979,7 +982,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "up": {
                   "uv": [
@@ -989,7 +993,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "down": {
                   "uv": [
@@ -999,7 +1004,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 }
               }
             },
@@ -1023,7 +1029,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "east": {
                   "uv": [
@@ -1033,7 +1040,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "south": {
                   "uv": [
@@ -1043,7 +1051,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "west": {
                   "uv": [
@@ -1053,7 +1062,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "up": {
                   "uv": [
@@ -1063,7 +1073,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "down": {
                   "uv": [
@@ -1073,7 +1084,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 }
               }
             },
@@ -1097,7 +1109,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "east": {
                   "uv": [
@@ -1107,7 +1120,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "south": {
                   "uv": [
@@ -1117,7 +1131,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "west": {
                   "uv": [
@@ -1127,7 +1142,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "up": {
                   "uv": [
@@ -1137,7 +1153,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "down": {
                   "uv": [
@@ -1147,7 +1164,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 }
               }
             },
@@ -1171,7 +1189,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "east": {
                   "uv": [
@@ -1181,7 +1200,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "south": {
                   "uv": [
@@ -1191,7 +1211,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "west": {
                   "uv": [
@@ -1201,7 +1222,8 @@
                   "uv_size": [
                     16,
                     16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "up": {
                   "uv": [
@@ -1211,7 +1233,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 },
                 "down": {
                   "uv": [
@@ -1221,7 +1244,8 @@
                   "uv_size": [
                     -16,
                     -16
-                  ]
+                  ],
+                  "material_instance": "graphite"
                 }
               }
             },
@@ -3032,7 +3056,8 @@
                   "uv_size": [
                     32,
                     10
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "east": {
                   "uv": [
@@ -3042,7 +3067,8 @@
                   "uv_size": [
                     6,
                     6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "south": {
                   "uv": [
@@ -3052,7 +3078,8 @@
                   "uv_size": [
                     6,
                     6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "west": {
                   "uv": [
@@ -3062,7 +3089,8 @@
                   "uv_size": [
                     6,
                     6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "up": {
                   "uv": [
@@ -3072,7 +3100,8 @@
                   "uv_size": [
                     -6,
                     -6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "down": {
                   "uv": [
@@ -3082,7 +3111,8 @@
                   "uv_size": [
                     -6,
                     -6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 }
               }
             },
@@ -3106,7 +3136,8 @@
                   "uv_size": [
                     32,
                     10
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "east": {
                   "uv": [
@@ -3116,7 +3147,8 @@
                   "uv_size": [
                     6,
                     6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "south": {
                   "uv": [
@@ -3126,7 +3158,8 @@
                   "uv_size": [
                     6,
                     6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "west": {
                   "uv": [
@@ -3136,7 +3169,8 @@
                   "uv_size": [
                     6,
                     6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "up": {
                   "uv": [
@@ -3146,7 +3180,8 @@
                   "uv_size": [
                     -6,
                     -6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "down": {
                   "uv": [
@@ -3156,7 +3191,8 @@
                   "uv_size": [
                     -6,
                     -6
-                  ]
+                  ],
+                  "material_instance": "arc"
                 }
               }
             },
@@ -5053,7 +5089,8 @@
                   "uv_size": [
                     1,
                     1
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "east": {
                   "uv": [
@@ -5063,7 +5100,8 @@
                   "uv_size": [
                     3,
                     3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "south": {
                   "uv": [
@@ -5073,7 +5111,8 @@
                   "uv_size": [
                     1,
                     1
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "west": {
                   "uv": [
@@ -5083,7 +5122,8 @@
                   "uv_size": [
                     3,
                     3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "up": {
                   "uv": [
@@ -5093,7 +5133,8 @@
                   "uv_size": [
                     -3,
                     -3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "down": {
                   "uv": [
@@ -5103,7 +5144,8 @@
                   "uv_size": [
                     -3,
                     -3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 }
               }
             },
@@ -13836,7 +13878,8 @@
                   "uv_size": [
                     1,
                     1
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "east": {
                   "uv": [
@@ -13846,7 +13889,8 @@
                   "uv_size": [
                     3,
                     3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "south": {
                   "uv": [
@@ -13856,7 +13900,8 @@
                   "uv_size": [
                     1,
                     1
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "west": {
                   "uv": [
@@ -13866,7 +13911,8 @@
                   "uv_size": [
                     3,
                     3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "up": {
                   "uv": [
@@ -13876,7 +13922,8 @@
                   "uv_size": [
                     -3,
                     -3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "down": {
                   "uv": [
@@ -13886,7 +13933,8 @@
                   "uv_size": [
                     -3,
                     -3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 }
               }
             },
@@ -21837,7 +21885,8 @@
                   "uv_size": [
                     1,
                     1
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "east": {
                   "uv": [
@@ -21847,7 +21896,8 @@
                   "uv_size": [
                     3,
                     3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "south": {
                   "uv": [
@@ -21857,7 +21907,8 @@
                   "uv_size": [
                     1,
                     1
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "west": {
                   "uv": [
@@ -21867,7 +21918,8 @@
                   "uv_size": [
                     3,
                     3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "up": {
                   "uv": [
@@ -21877,7 +21929,8 @@
                   "uv_size": [
                     -3,
                     -3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 },
                 "down": {
                   "uv": [
@@ -21887,7 +21940,8 @@
                   "uv_size": [
                     -3,
                     -3
-                  ]
+                  ],
+                  "material_instance": "arc"
                 }
               }
             },
