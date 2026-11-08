@@ -2,65 +2,51 @@
 
 Projeto em desenvolvimento de uma armadura inspirada na Mark II (2008), para Minecraft Bedrock/Android.
 
-## Estado atual
+## Estado atual — 08/11/2026
 
-## Atualização técnica — 08/11/2026
+A fonte integrada Geometry v11.2 + Animation Library v3.1 já está preservada no repositório:
+- mark2_v11_2_animation_v3_1_recovered.bbmodel: fonte editável integrada do Blockbench.
+- 54 grupos/bones, 225 cubos, 3 texturas incorporadas e 461 animações.
+- development/resource_pack/models/entity/mark2.geo.json: geometria unificada, geometry.mark2.armor, com 54 bones.
+- development/resource_pack/animations/mark2.animation.json: exportação Bedrock com 461 clipes.
 
-O workspace de modelagem contém o arquivo integrado **Iron Man Mark II — Geometry v11.2 + Animation Library v3.1**. A auditoria do arquivo registrou 54 grupos, 225 cubos, 3 texturas e 461 animações.
+As fontes anteriores foram mantidas: models/mark2_core.bbmodel e models/mark2_core_review.bbmodel. O PR #1 de refinamento visual foi incorporado à branch principal.
 
-Foram atualizados e conferidos no GitHub:
-- `development/resource_pack/models/entity/mark2.geo.json`: geometria completa exportada, 54 bones, 225 cubos, identificador `geometry.mark2.armor`.
-- `development/resource_pack/animations/mark2.animation.json`: 461 clipes Bedrock.
+## Integração pendente
 
-**Atenção à diferença entre fonte e exportação:** `models/mark2_core.bbmodel` continua sendo o arquivo-fonte anterior (197 cubos). O arquivo integrado v11.2 + v3.1 ainda não foi enviado como `.bbmodel`; o conector de modelagem permitiu exportar os JSONs, mas não forneceu o conteúdo binário/textual bruto do projeto para transferi-lo ao GitHub. Portanto, não tratar o arquivo antigo como se fosse a versão integrada.
+O pacote ainda não usa a geometria v11.2 nos quatro equipamentos. Os attachables apontam para geometry.mark2.helmet, geometry.mark2.chestplate, geometry.mark2.leggings e geometry.mark2.boots. Esses IDs ainda existem em mark2_armor.geo.json, mas essa geometria veio da estrutura anterior (20/125/97/69 cubos). A geometria integrada declara somente geometry.mark2.armor.
 
-A geometria completa exportada também ainda precisa ser ligada à estrutura de quatro attachables: os attachables existentes apontam para geometrias separadas (`geometry.mark2.helmet`, `geometry.mark2.chestplate`, `geometry.mark2.leggings` e `geometry.mark2.boots`), enquanto o novo arquivo completo declara `geometry.mark2.armor`. A versão atual do pacote não deve ser considerada pronta para teste in-game até essa integração, os controladores de animação e a lógica de voo serem concluídos.
+Não basta trocar os quatro IDs pelo ID unificado: cada equipamento poderia desenhar a armadura inteira, gerando sobreposição. A geometria nova precisa ser repartida por slot, mantendo bones e pivôs compatíveis com o esqueleto do jogador. Os attachables atuais também não declaram animations nem scripts.animate, então a biblioteca de clipes ainda não está ligada a eles.
 
-**Etapa 2 — modelagem e preparação do rig: em andamento.**
+## Auditoria de geometria
 
-A etapa 2 ainda não está concluída. O trabalho atual é aumentar o nível de detalhe, preparar as peças para animações independentes e validar a aparência antes de iniciar a implementação dos sistemas de voo e montagem.
+A validação da fonte integrada no Blockbench encontrou 0 erros e 20 avisos:
+- 11 avisos de espessura inferior a 0,2 unidade em lentes, rebaixos e peças decorativas.
+- 4 avisos de peças que não tocam o corpo principal, incluindo lentes e elementos faciais.
+- 2 interpenetrações entre canelas e botas, com profundidade de 0,67 unidade.
+- 3 avisos de simetria envolvendo trilho da bota e peças da máscara.
 
-### Fonte atual do Blockbench
+A validação passou sem erros críticos, mas os avisos pedem revisão visual. Alguns detalhes finos podem ser intencionais; não devem ser engrossados automaticamente.
 
-Auditoria dos arquivos no GitHub em 06/11/2026:
+Uma prévia frontal foi renderizada pelo Blockbench. Isso não substitui testes dentro do Minecraft Bedrock.
 
-- 19 grupos e 197 cubos (201 elementos no total: 197 cubos + 4 locators).
-- 4 locators técnicos para os repulsores das palmas e propulsores das solas.
-- Duas texturas incorporadas: titânio escovado (256×256) e ciano emissivo (64×64).
-- Resolução UV do projeto: 256×256; as 1.182 faces de cubos possuem coordenadas UV.
-- Esqueleto com grupos independentes para braço superior, antebraço, mão, coxa, perna inferior e pé.
-- Reforços mecânicos e visuais presentes em capacete, tórax, ombros, braços, mãos, pernas, joelhos, canelas e botas.
-- Uma animação idle em loop de 2 segundos, com três keyframes de posição no grupo do torso.
-- Quatro geometrias de equipamento: capacete, peitoral, leggings e botas. Contagem por geometria exportada: capacete 20, peitoral 125, leggings 97 e botas 69 cubos. Essas contagens não são aditivas: partes do torso são compartilhadas entre equipamentos.
+## Animações
 
-## Validação e limitações
+O JSON exportado contém 461 clipes. Os 54 nomes de bones usados pelo catálogo também existem na geometria unificada. A validação temporal densa das 461 animações excedeu o limite de execução desta sessão; portanto, a biblioteca está confirmada estruturalmente, mas não integralmente validada em movimento.
 
-- Auditoria JSON/estrutural dos arquivos no GitHub: JSON válido; 0 UUIDs duplicados; 0 referências ausentes no outliner; 0 cubos degenerados; 1.182/1.182 faces com UV.
-- As geometrias completas e separadas exportadas contêm, respectivamente, 197 cubos e 20/125/97/69 cubos por peça.
-- Na última validação registrada pelo Blockbench, a estrutura passou sem erros e restaram 7 avisos de interseção em juntas/encaixes que exigem revisão visual. Essa validação não pôde ser repetida nesta revisão porque a conexão do Blockbench/MCP retornou falha de conexão.
-- Nenhuma alteração de geometria foi feita nesta revisão: sem acesso à sessão/arquivo no Blockbench, não seria seguro ajustar silhueta, proporções ou UVs sem conferir o resultado.
-- A renderização headless anteriormente falhou neste ambiente Android ARM64 pela ausência do módulo `android-arm64.dawn.node` do WebGPU.
-- A inspeção visual dentro do Minecraft ainda não foi concluída; não há confirmação de fidelidade visual ou compatibilidade in-game.
-- Ainda não existe pacote final `.mcaddon` validado dentro do jogo.
+## Pacotes e compatibilidade
 
-## O que falta na etapa 2
+Os Behavior/Resource Packs já contêm os quatro itens e attachables. Os manifests declaram mínimo 1.20.30. O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo do addon sem confirmar a versão-alvo.
 
-1. Refinar as proporções e silhueta comparando com referências da Mark II do filme.
-2. Revisar visualmente capacete, tórax, ombros, juntas, mãos, pernas, botas e encaixes entre placas.
-3. Melhorar detalhes mecânicos: pistões, articulações, painéis, recortes, parafusos e acabamento das placas, removendo interseções indevidas.
-4. Revisar UVs e texturas por peça para reduzir repetição e dar aspecto de titânio metálico mais convincente.
-5. Verificar visualmente todas as vistas e conferir o alinhamento das quatro peças equipáveis no jogador Bedrock.
+A última execução conhecida do workflow de empacotamento do addon ocorreu antes da recuperação da fonte integrada v11.2. É necessária uma nova compilação depois de sincronizar as geometrias dos quatro slots. Não foi feito teste real dentro do Minecraft Android e ainda não há confirmação de que o pacote atual apresente v11.2 corretamente no jogador.
 
-## Planejamento da etapa 3
+## Próximas etapas
 
-A pesquisa técnica de voo está documentada em [docs/FLIGHT_SYSTEM.md](docs/FLIGHT_SYSTEM.md), mas a implementação permanece aguardando a conclusão da etapa 2. A meta é voo tridimensional com postura horizontal, inclinação natural, aceleração progressiva, rotação visual, propulsores e frenagem.
+1. Separar a geometria v11.2 em capacete, peitoral/braços, leggings e botas, preservando a hierarquia e os pivôs necessários.
+2. Atualizar os quatro attachables para os novos IDs e conferir o alinhamento no esqueleto do jogador.
+3. Ligar seletivamente as animações úteis aos attachables e organizar os controladores/condições.
+4. Revisar os avisos de geometria em vistas frontal, traseira e laterais.
+5. Gerar novamente o pacote e validar JSON, referências, manifests e arquivos gerados.
+6. Só depois avançar para voo, propulsores e efeitos.
 
-## Arquivos principais
-
-- `models/mark2_core.bbmodel`: fonte editável atual do Blockbench.
-- `development/resource_pack/models/entity/mark2.geo.json`: geometria completa exportada.
-- `development/resource_pack/models/entity/mark2_armor.geo.json`: geometrias separadas para as quatro peças equipáveis.
-- `development/resource_pack/animations/mark2.animation.json`: animação Bedrock atual.
-- `development/resource_pack/attachables/`: attachables das quatro peças.
-- `development/resource_pack/textures/entity/mark2_titanium.png`: textura do material prateado/ciano.
-- `development/behavior_pack/items/`: definições dos itens equipáveis.
+O planejamento técnico do voo está em docs/FLIGHT_SYSTEM.md. A implementação aguarda a integração visual básica e a confirmação da versão-alvo do Bedrock.
