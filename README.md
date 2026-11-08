@@ -38,7 +38,9 @@ O JSON exportado contém 461 clipes. Os 54 nomes de bones usados pelo catálogo 
 
 Os Behavior/Resource Packs já contêm os quatro itens e attachables. Os manifests declaram mínimo 1.20.30. O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo do addon sem confirmar a versão-alvo.
 
-A última execução conhecida do workflow de empacotamento do addon ocorreu antes da recuperação da fonte integrada v11.2. É necessária uma nova compilação depois de sincronizar as geometrias dos quatro slots. Não foi feito teste real dentro do Minecraft Android e ainda não há confirmação de que o pacote atual apresente v11.2 corretamente no jogador.
+A compilação do addon foi executada nesta branch em 08/11/2026 e terminou com sucesso. O workflow validou manifests, quatro itens, attachables atualmente ligados às geometrias divididas antigas, a geometria unificada v11.2 e os 461 clipes (incluindo as referências aos 54 bones). Gerou os dois `.mcpack` e o artefato `Iron-Man-Mark-II-MCAddon` (84.450 bytes; SHA-256 `396cbbd5e47bed4f578648b6b15177bd9cd35f341b081e0dd9f440c29da9a0a7`).
+
+**Limite deste build:** ele ainda empacota os attachables ligados às geometrias antigas, pois a geometria v11.2 ainda não foi dividida e mapeada corretamente para os quatro slots. Portanto, a build passou estruturalmente, mas não demonstra que a nova armadura aparece no jogador. Não foi feito teste real dentro do Minecraft Android.
 
 ## Próximas etapas
 
