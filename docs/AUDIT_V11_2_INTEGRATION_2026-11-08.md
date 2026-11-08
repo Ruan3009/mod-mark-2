@@ -1,69 +1,81 @@
 # Auditoria de integração — Mark II v11.2 + animações v3.1
 
-Data: 08/11/2026
-Branch: audit/v11-2-integration-2026-11-08
+Data: 08/11/2026  
+Branch: audit/v11-2-integration-2026-11-08  
 Repositório: Ruan3009/mod-mark-2
 
-## Fontes e exportações localizadas
+## Fontes e exportações
 
 - Fonte integrada: mark2_v11_2_animation_v3_1_recovered.bbmodel
 - Revisão anterior: models/mark2_core_review.bbmodel
 - Fonte anterior: models/mark2_core.bbmodel
-- Geometria integrada: development/resource_pack/models/entity/mark2.geo.json
-- Geometrias atuais dos attachables: development/resource_pack/models/entity/mark2_armor.geo.json
+- Geometria unificada: development/resource_pack/models/entity/mark2.geo.json
+- Geometrias dos quatro slots: development/resource_pack/models/entity/mark2_v11_2_armor.geo.json
 - Animações: development/resource_pack/animations/mark2.animation.json
 
-A fonte integrada foi lida no workspace do Blockbench: Bedrock 5.0, resolução 256×256, 54 grupos, 225 cubos, 3 texturas incorporadas e 461 animações. O arquivo-fonte também consta no tree da branch main do GitHub.
+A fonte integrada foi aberta no workspace do Blockbench: Bedrock 5.0, resolução 256×256, 54 grupos, 225 cubos, 3 texturas incorporadas e 461 animações. As fontes anteriores foram preservadas.
 
-## Auditoria da geometria
+## Auditoria da geometria no Blockbench
 
-Resultado do Blockbench: 0 erros, 20 avisos. A validação passou sem erros críticos.
+Resultado: 0 erros e 20 avisos.
 
 | Grupo | Quantidade | Observação |
 |---|---:|---|
-| Espessura/elementos finos | 11 | Lentes, rebaixos, guias e detalhes abaixo de 0,2 unidade |
+| Elementos finos | 11 | Lentes, rebaixos, guias e detalhes abaixo de 0,2 unidade |
 | Elementos sem contato com o corpo | 4 | Lentes e elementos da máscara; revisar intenção |
-| Interpenetração | 2 | Canelas e botas, 0,67 unidade |
+| Interpenetração | 2 | Canelas e botas, profundidade de 0,67 unidade |
 | Simetria | 3 | Trilho da bota, guia e came da máscara |
 
-Os avisos não foram corrigidos automaticamente: alterar dimensões sem conferir o modelo poderia piorar a silhueta ou a articulação.
+Os avisos não foram corrigidos automaticamente na fonte .bbmodel: alguns detalhes finos podem ser intencionais e precisam de revisão visual. A prévia frontal, traseira e três-quartos foi renderizada pelo Blockbench; isso não substitui testes no Minecraft.
 
-Uma prévia frontal foi renderizada pelo Blockbench com sucesso. Isso não substitui validação no Minecraft.
+## Integração dos quatro slots
+
+As quatro geometrias Bedrock específicas existem e os attachables apontam para seus IDs corretos:
+
+| Item | Geometry ID | Bones | Cubos |
+|---|---|---:|---:|
+| mark2:mark2_helmet | geometry.mark2.v11_2.helmet | 6 | 62 |
+| mark2:mark2_chestplate | geometry.mark2.v11_2.chestplate | 32 | 113 |
+| mark2:mark2_leggings | geometry.mark2.v11_2.leggings | 30 | 40 |
+| mark2:mark2_boots | geometry.mark2.v11_2.boots | 22 | 10 |
+
+### Correção aplicada nesta revisão
+
+A comparação entre os quatro slots encontrou 63 definições de cubos do torso repetidas em peitoral, leggings e botas: 61 no bone body e uma em cada hinge traseira. Isso poderia desenhar a mesma superfície várias vezes ao vestir o conjunto completo.
+
+Removi os cubos desses bones apenas nas geometrias de leggings e botas. Os bones e as relações de parentesco foram mantidos para preservar a hierarquia. O peitoral continua sendo o responsável por renderizar o torso. Após a alteração, uma comparação por bone, origem, tamanho, UV e rotação encontrou zero definições de cubo idênticas repetidas entre os quatro slots.
+
+Os quatro attachables foram lidos novamente e cada item referencia uma geometria que existe no arquivo. Essa checagem é estrutural: não confirma ainda o encaixe visual no jogador nem elimina a necessidade de teste in-game.
 
 ## Auditoria das animações
 
 - A exportação Bedrock contém 461 clipes.
-- 54 nomes de bones aparecem no catálogo.
-- Todos os 54 nomes também existem na geometria unificada.
-- A validação temporal densa de todas as animações excedeu o limite de execução; não registrar como aprovada.
+- 54 nomes de bones aparecem no catálogo e todos existem na geometria unificada.
+- Validação amostrada a 8 fps: 0 erros e 23 avisos de partes atravessando o plano do chão.
+- Não foram encontrados animators apontando para bones inexistentes, keyframes fora da duração ou colisões temporais.
+- Os 23 avisos estão detalhados em ANIMATION_VALIDATION_2026-11-08.md.
 
-## Bloqueio de integração dos equipamentos
-
-A geometria unificada declara somente geometry.mark2.armor. Os quatro attachables continuam solicitando geometry.mark2.helmet, geometry.mark2.chestplate, geometry.mark2.leggings e geometry.mark2.boots.
-
-Esses quatro IDs continuam presentes no arquivo mark2_armor.geo.json, cujas contagens são 20, 125, 97 e 69 cubos. Portanto, o pacote atual ainda aponta para a geometria anterior, mesmo com a nova fonte e exportação completa versionadas.
-
-Não resolver isso fazendo os quatro attachables apontarem diretamente para geometry.mark2.armor: cada slot poderia desenhar o modelo inteiro, causando duplicações. A próxima implementação precisa separar a fonte nova por slot e preservar bones/pivôs compatíveis com a hierarquia do jogador.
-
-Os attachables atuais também não incluem animations e scripts.animate. A biblioteca de 461 clipes está presente no pack, mas ainda não está selecionada/ativada pelos attachables. A documentação oficial descreve essas propriedades: https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable
+A validação amostrada não equivale a inspeção visual de cada animação nem a teste no jogo.
 
 ## Compatibilidade e testes
 
 - Behavior Pack e Resource Pack possuem manifests e dependência RP/BP.
-- Os quatro IDs são mark2:mark2_helmet, mark2:mark2_chestplate, mark2:mark2_leggings e mark2:mark2_boots.
+- Os quatro IDs de itens são mark2:mark2_helmet, mark2:mark2_chestplate, mark2:mark2_leggings e mark2:mark2_boots.
 - Os manifests declaram mínimo 1.20.30.
 - O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo sem decidir a versão-alvo.
-- O workflow de empacotamento foi executado nesta branch em 08/11/2026 e terminou com sucesso: manifests, JSONs, quatro itens/attachables, geometria unificada v11.2, 461 animações e referências aos 54 bones validados; dois `.mcpack` empacotados e um `.mcaddon` gerado.
-- Artefato `Iron-Man-Mark-II-MCAddon`: 84.450 bytes, SHA-256 `396cbbd5e47bed4f578648b6b15177bd9cd35f341b081e0dd9f440c29da9a0a7`. Link da execução: https://github.com/Ruan3009/mod-mark-2/actions/runs/42505901864
-- O `.mcaddon` de teste ainda usa as geometrias antigas nos attachables; o build bem-sucedido não significa que a v11.2 já esteja visível no personagem.
+- O workflow de empacotamento foi executado após a correção de slots e terminou com sucesso: https://github.com/Ruan3009/mod-mark-2/actions/runs/42510336155
+- O workflow validou manifests, itens, attachables, geometrias por slot, geometria unificada, 461 clipes e referências aos 54 bones.
 - Não foi feito teste real dentro do Minecraft Android.
 
-## Próxima sequência de trabalho
+## Próximas etapas
 
-1. Criar quatro geometrias específicas a partir da fonte v11.2, sem modificar a fonte original.
-2. Preservar a hierarquia e os pivôs que vinculam cada parte ao jogador.
-3. Atualizar attachables para os novos IDs.
-4. Vincular apenas animações necessárias e criar controladores/condições.
-5. Corrigir avisos de geometria após revisão visual.
-6. Executar workflow de empacotamento e validar o arquivo mcaddon.
-7. Fazer testes no Bedrock Android quando houver ambiente disponível.
+1. Revisar o alinhamento das quatro geometrias no esqueleto do jogador.
+2. Ligar seletivamente as animações úteis aos attachables e criar controladores/condições.
+3. Revisar os avisos de geometria e as 23 ocorrências de ground-sink.
+4. Gerar novo pacote após cada integração de animação e validar JSON, referências e manifests.
+5. Testar no Bedrock Android quando houver ambiente disponível.
+6. Só então avançar para voo, propulsores e efeitos.
+
+## Estado
+
+A fonte .bbmodel original foi preservada sem alterações. A correção foi aplicada à exportação JSON separada por slots, na branch de auditoria. O build automatizado passou, mas a armadura ainda não foi testada dentro do Minecraft e não deve ser declarada pronta para uso.
