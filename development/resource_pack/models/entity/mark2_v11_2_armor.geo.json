@@ -949,8 +949,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "east": {
                   "uv": [
@@ -960,8 +959,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "south": {
                   "uv": [
@@ -971,8 +969,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "west": {
                   "uv": [
@@ -982,8 +979,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "up": {
                   "uv": [
@@ -993,8 +989,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "down": {
                   "uv": [
@@ -1004,8 +999,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 }
               }
             },
@@ -1029,8 +1023,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "east": {
                   "uv": [
@@ -1040,8 +1033,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "south": {
                   "uv": [
@@ -1051,8 +1043,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "west": {
                   "uv": [
@@ -1062,8 +1053,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "up": {
                   "uv": [
@@ -1073,8 +1063,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "down": {
                   "uv": [
@@ -1084,8 +1073,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 }
               }
             },
@@ -1109,8 +1097,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "east": {
                   "uv": [
@@ -1120,8 +1107,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "south": {
                   "uv": [
@@ -1131,8 +1117,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "west": {
                   "uv": [
@@ -1142,8 +1127,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "up": {
                   "uv": [
@@ -1153,8 +1137,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "down": {
                   "uv": [
@@ -1164,8 +1147,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 }
               }
             },
@@ -1189,8 +1171,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "east": {
                   "uv": [
@@ -1200,8 +1181,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "south": {
                   "uv": [
@@ -1211,8 +1191,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "west": {
                   "uv": [
@@ -1222,8 +1201,7 @@
                   "uv_size": [
                     16,
                     16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "up": {
                   "uv": [
@@ -1233,8 +1211,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 },
                 "down": {
                   "uv": [
@@ -1244,8 +1221,7 @@
                   "uv_size": [
                     -16,
                     -16
-                  ],
-                  "material_instance": "graphite"
+                  ]
                 }
               }
             },
@@ -3056,8 +3032,7 @@
                   "uv_size": [
                     32,
                     10
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "east": {
                   "uv": [
@@ -3067,8 +3042,7 @@
                   "uv_size": [
                     6,
                     6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "south": {
                   "uv": [
@@ -3078,8 +3052,7 @@
                   "uv_size": [
                     6,
                     6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "west": {
                   "uv": [
@@ -3089,8 +3062,7 @@
                   "uv_size": [
                     6,
                     6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "up": {
                   "uv": [
@@ -3100,8 +3072,7 @@
                   "uv_size": [
                     -6,
                     -6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "down": {
                   "uv": [
@@ -3111,8 +3082,7 @@
                   "uv_size": [
                     -6,
                     -6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 }
               }
             },
@@ -3136,8 +3106,7 @@
                   "uv_size": [
                     32,
                     10
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "east": {
                   "uv": [
@@ -3147,8 +3116,7 @@
                   "uv_size": [
                     6,
                     6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "south": {
                   "uv": [
@@ -3158,8 +3126,7 @@
                   "uv_size": [
                     6,
                     6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "west": {
                   "uv": [
@@ -3169,8 +3136,7 @@
                   "uv_size": [
                     6,
                     6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "up": {
                   "uv": [
@@ -3180,8 +3146,7 @@
                   "uv_size": [
                     -6,
                     -6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "down": {
                   "uv": [
@@ -3191,8 +3156,7 @@
                   "uv_size": [
                     -6,
                     -6
-                  ],
-                  "material_instance": "arc"
+                  ]
                 }
               }
             },
@@ -4769,7 +4733,7 @@
           "parent": "waist",
           "pivot": [
             0,
-            12,
+            24,
             0
           ],
           "cubes": [
@@ -5089,8 +5053,7 @@
                   "uv_size": [
                     1,
                     1
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "east": {
                   "uv": [
@@ -5100,8 +5063,7 @@
                   "uv_size": [
                     3,
                     3
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "south": {
                   "uv": [
@@ -5111,8 +5073,7 @@
                   "uv_size": [
                     1,
                     1
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "west": {
                   "uv": [
@@ -5122,8 +5083,7 @@
                   "uv_size": [
                     3,
                     3
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "up": {
                   "uv": [
@@ -5133,8 +5093,7 @@
                   "uv_size": [
                     -3,
                     -3
-                  ],
-                  "material_instance": "arc"
+                  ]
                 },
                 "down": {
                   "uv": [
@@ -5144,8 +5103,7 @@
                   "uv_size": [
                     -3,
                     -3
-                  ],
-                  "material_instance": "arc"
+                  ]
                 }
               }
             },
@@ -13558,134 +13516,8 @@
           "parent": "waist",
           "pivot": [
             0,
-            12,
+            24,
             0
-          ]
-        },
-        {
-          "name": "left_back_brake_hinge",
-          "parent": "body",
-          "pivot": [
-            2.25,
-            21.93,
-            2.63
-          ]
-        },
-        {
-          "name": "right_back_brake_hinge",
-          "parent": "body",
-          "pivot": [
-            -2.25,
-            21.93,
-            2.63
-          ]
-        },
-        {
-          "name": "asm_upper_chest_plate",
-          "parent": "body",
-          "pivot": [
-            0,
-            21.714,
-            -2.43
-          ]
-        },
-        {
-          "name": "asm_left_pectoral_segment",
-          "parent": "body",
-          "pivot": [
-            2.635,
-            21.855,
-            -2.5599999999999996
-          ]
-        },
-        {
-          "name": "asm_right_pectoral_segment",
-          "parent": "body",
-          "pivot": [
-            -2.635,
-            21.855,
-            -2.5599999999999996
-          ]
-        },
-        {
-          "name": "asm_lower_abdominal_plate",
-          "parent": "body",
-          "pivot": [
-            0,
-            16.403,
-            -2.275
-          ]
-        },
-        {
-          "name": "asm_abdominal_segment_upper",
-          "parent": "body",
-          "pivot": [
-            0,
-            17.65,
-            -2.5
-          ]
-        },
-        {
-          "name": "asm_abdominal_segment_lower",
-          "parent": "body",
-          "pivot": [
-            0,
-            14.95,
-            -2.4850000000000003
-          ]
-        },
-        {
-          "name": "asm_left_clavicle_plate",
-          "parent": "body",
-          "pivot": [
-            2.8249999999999997,
-            23.825,
-            -2.55
-          ]
-        },
-        {
-          "name": "asm_right_clavicle_plate",
-          "parent": "body",
-          "pivot": [
-            -2.8249999999999997,
-            23.825,
-            -2.55
-          ]
-        },
-        {
-          "name": "asm_back_spine_plate",
-          "parent": "body",
-          "pivot": [
-            0,
-            18.799999999999997,
-            2.415
-          ]
-        },
-        {
-          "name": "asm_back_upper_panel",
-          "parent": "body",
-          "pivot": [
-            0,
-            21.8,
-            2.4000000000000004
-          ]
-        },
-        {
-          "name": "asm_back_lower_panel",
-          "parent": "body",
-          "pivot": [
-            0,
-            16.2,
-            2.4000000000000004
-          ]
-        },
-        {
-          "name": "asm_arc_reactor_core",
-          "parent": "body",
-          "pivot": [
-            0,
-            22.136999999999997,
-            -3
           ]
         },
         {
@@ -16831,134 +16663,8 @@
           "parent": "waist",
           "pivot": [
             0,
-            12,
+            24,
             0
-          ]
-        },
-        {
-          "name": "left_back_brake_hinge",
-          "parent": "body",
-          "pivot": [
-            2.25,
-            21.93,
-            2.63
-          ]
-        },
-        {
-          "name": "right_back_brake_hinge",
-          "parent": "body",
-          "pivot": [
-            -2.25,
-            21.93,
-            2.63
-          ]
-        },
-        {
-          "name": "asm_upper_chest_plate",
-          "parent": "body",
-          "pivot": [
-            0,
-            21.714,
-            -2.43
-          ]
-        },
-        {
-          "name": "asm_left_pectoral_segment",
-          "parent": "body",
-          "pivot": [
-            2.635,
-            21.855,
-            -2.5599999999999996
-          ]
-        },
-        {
-          "name": "asm_right_pectoral_segment",
-          "parent": "body",
-          "pivot": [
-            -2.635,
-            21.855,
-            -2.5599999999999996
-          ]
-        },
-        {
-          "name": "asm_lower_abdominal_plate",
-          "parent": "body",
-          "pivot": [
-            0,
-            16.403,
-            -2.275
-          ]
-        },
-        {
-          "name": "asm_abdominal_segment_upper",
-          "parent": "body",
-          "pivot": [
-            0,
-            17.65,
-            -2.5
-          ]
-        },
-        {
-          "name": "asm_abdominal_segment_lower",
-          "parent": "body",
-          "pivot": [
-            0,
-            14.95,
-            -2.4850000000000003
-          ]
-        },
-        {
-          "name": "asm_left_clavicle_plate",
-          "parent": "body",
-          "pivot": [
-            2.8249999999999997,
-            23.825,
-            -2.55
-          ]
-        },
-        {
-          "name": "asm_right_clavicle_plate",
-          "parent": "body",
-          "pivot": [
-            -2.8249999999999997,
-            23.825,
-            -2.55
-          ]
-        },
-        {
-          "name": "asm_back_spine_plate",
-          "parent": "body",
-          "pivot": [
-            0,
-            18.799999999999997,
-            2.415
-          ]
-        },
-        {
-          "name": "asm_back_upper_panel",
-          "parent": "body",
-          "pivot": [
-            0,
-            21.8,
-            2.4000000000000004
-          ]
-        },
-        {
-          "name": "asm_back_lower_panel",
-          "parent": "body",
-          "pivot": [
-            0,
-            16.2,
-            2.4000000000000004
-          ]
-        },
-        {
-          "name": "asm_arc_reactor_core",
-          "parent": "body",
-          "pivot": [
-            0,
-            22.136999999999997,
-            -3
           ]
         },
         {
