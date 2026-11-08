@@ -3010,7 +3010,8 @@
                 }
               }
             }
-          ]
+          ],
+          "binding": "'head'"
         },
         {
           "name": "hat",
@@ -9392,7 +9393,8 @@
                 }
               }
             }
-          ]
+          ],
+          "binding": "'body'"
         },
         {
           "name": "head",
@@ -9419,7 +9421,8 @@
             5,
             22,
             0
-          ]
+          ],
+          "binding": "'leftarm'"
         },
         {
           "name": "leftItem",
@@ -9437,7 +9440,8 @@
             -5,
             22,
             0
-          ]
+          ],
+          "binding": "'rightarm'"
         },
         {
           "name": "rightItem",
@@ -13725,7 +13729,8 @@
             1.9,
             12,
             0
-          ]
+          ],
+          "binding": "'leftleg'"
         },
         {
           "name": "rightLeg",
@@ -13734,7 +13739,8 @@
             -1.9,
             12,
             0
-          ]
+          ],
+          "binding": "'rightleg'"
         },
         {
           "name": "left_thigh_bone",
@@ -16935,7 +16941,8 @@
             1.9,
             12,
             0
-          ]
+          ],
+          "binding": "'leftleg'"
         },
         {
           "name": "rightLeg",
@@ -16944,7 +16951,8 @@
             -1.9,
             12,
             0
-          ]
+          ],
+          "binding": "'rightleg'"
         },
         {
           "name": "left_foot_bone",
