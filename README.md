@@ -44,7 +44,7 @@ O JSON exportado contém 461 clipes. Os 54 nomes de bones usados pelo catálogo 
 
 Os Behavior/Resource Packs já contêm os quatro itens e attachables. Os manifests declaram mínimo 1.20.30. O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo do addon sem confirmar a versão-alvo.
 
-A compilação do addon foi executada nesta branch em 08/11/2026 e terminou com sucesso. O workflow validou manifests, quatro itens, attachables ligados às quatro geometrias v11.2 específicas por slot, a geometria unificada v11.2 e os 461 clipes (incluindo as referências aos 54 bones). Gerou os dois `.mcpack` e o artefato `Iron-Man-Mark-II-MCAddon` (84.450 bytes; SHA-256 `396cbbd5e47bed4f578648b6b15177bd9cd35f341b081e0dd9f440c29da9a0a7`).
+A compilação do addon foi executada após a correção das geometrias por slot e terminou com sucesso. O workflow validou manifests, quatro itens, attachables ligados às quatro geometrias v11.2, geometria unificada e 461 clipes com referências aos 54 bones. Gerou os dois `.mcpack` e o artefato `Iron-Man-Mark-II-MCAddon` (103.072 bytes; SHA-256 `807009756c06f23e7fc08be1903c23888c333e7ac29bb8ba5f03dfae030cdd93`). Execução: https://github.com/Ruan3009/mod-mark-2/actions/runs/42510336155.
 
 **Limite deste build:** a validação estrutural confirma os quatro mapeamentos para geometrias v11.2 e a remoção das duplicações de torso entre slots. Isso ainda não comprova alinhamento visual ou renderização correta no personagem. Não foi feito teste real dentro do Minecraft Android.
 
