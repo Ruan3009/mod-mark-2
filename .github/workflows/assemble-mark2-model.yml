@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - ".upload_tmp/mark2_v11_2_animation_v3_1_recovered.part-*"
+      - ".github/workflows/assemble-mark2-model.yml"
 permissions:
   contents: write
 jobs:
@@ -24,7 +25,7 @@ jobs:
               Path(".upload_tmp/mark2_v11_2_animation_v3_1_recovered.part-02"),
               Path(".upload_tmp/mark2_v11_2_animation_v3_1_recovered.part-03"),
           ]
-          data = b"\\n".join(p.read_bytes() for p in parts)
+          data = b"\n".join(p.read_bytes() for p in parts)
           model = json.loads(data.decode("utf-8"))
           assert model.get("name") == "Iron Man Mark II — Geometry v11.2 + Animation Library v3.1"
           assert len(model.get("textures", [])) == 3
