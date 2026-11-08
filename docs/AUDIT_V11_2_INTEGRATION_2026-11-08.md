@@ -61,6 +61,12 @@ O controlador compartilhado controller.animation.mark2.armor_movement seleciona 
 
 A checagem estática confirmou que todos os bones usados pelos 12 clipes existem na geometria do respectivo slot, que todos os aliases apontam para clipes existentes e que os quatro attachables executam o controlador. Isso não prova a qualidade visual das transições no jogo; é necessária validação in-game.
 
+## Abertura e fechamento da faceplate
+
+O attachable do capacete recebeu três clipes específicos: abertura (38°), pose aberta constante e fechamento (retorno a 0°). O controlador controller.animation.mark2.helmet_faceplate usa query.is_sneaking: ao agachar, executa a abertura e mantém a faceplate aberta; ao levantar, executa o fechamento. O estado aberto usa um clipe de pose constante para evitar que a máscara volte ao repouso após o fim da abertura.
+
+A checagem estrutural confirmou que os três clipes usam apenas o bone faceplate_hinge, presente na geometria do capacete, e que o attachable referencia o controlador e os aliases. O comportamento de input ainda precisa ser confirmado no Minecraft Android.
+
 ## Auditoria das animações
 
 - A exportação Bedrock contém 461 clipes.
@@ -77,8 +83,8 @@ A validação amostrada não equivale a inspeção visual de cada animação nem
 - Os quatro IDs de itens são mark2:mark2_helmet, mark2:mark2_chestplate, mark2:mark2_leggings e mark2:mark2_boots.
 - Os manifests declaram mínimo 1.20.30.
 - O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo sem decidir a versão-alvo.
-- O workflow de empacotamento foi executado após a correção de slots e a integração dos ciclos de movimento e terminou com sucesso: https://github.com/Ruan3009/mod-mark-2/actions/runs/42510570811
-- O workflow validou manifests, itens, attachables, geometrias por slot, geometria unificada, 461 clipes, referências aos 54 bones, os 12 clipes filtrados por slot e o controlador compartilhado.
+- O workflow de empacotamento foi executado após a correção de slots e a integração dos ciclos de movimento e terminou com sucesso: https://github.com/Ruan3009/mod-mark-2/actions/runs/42510750710
+- O workflow validou manifests, itens, attachables, geometrias por slot, geometria unificada, 461 clipes, referências aos 54 bones, os 12 clipes filtrados por slot, o controlador de movimento, o controlador da faceplate e seus três clipes.
 - Não foi feito teste real dentro do Minecraft Android.
 
 ## Próximas etapas
