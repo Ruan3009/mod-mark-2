@@ -44,6 +44,28 @@ jobs:
               for item in geometry["minecraft:geometry"]
           }
 
+          # Confirm the recovered v11.2 full rig and its animation catalog remain aligned.
+          full_geometry = load(rp / "models/entity/mark2.geo.json")
+          full_entries = full_geometry["minecraft:geometry"]
+          assert len(full_entries) == 1
+          full_model = full_entries[0]
+          assert full_model["description"]["identifier"] == "geometry.mark2.armor"
+          full_bones = {bone["name"] for bone in full_model["bones"]}
+          assert len(full_bones) == 54, f"Expected 54 v11.2 bones, found {len(full_bones)}"
+
+          animation_data = load(rp / "animations/mark2.animation.json")
+          animation_clips = animation_data["animations"]
+          assert len(animation_clips) == 461, f"Expected 461 animation clips, found {len(animation_clips)}"
+          animation_bones = {
+              bone_name
+              for clip in animation_clips.values()
+              for bone_name in clip.get("bones", {})
+          }
+          missing_animation_bones = animation_bones - full_bones
+          assert not missing_animation_bones, (
+              f"Animation bones missing from v11.2 geometry: {sorted(missing_animation_bones)}"
+          )
+
           for part in ("helmet", "chestplate", "leggings", "boots"):
               item_id = f"mark2:mark2_{part}"
               item = load(bp / f"items/mark2_{part}.json")
@@ -64,11 +86,13 @@ jobs:
               rp / "textures/entity/mark2_arc_cyan.png",
               rp / "textures/item_texture.json",
               rp / "models/entity/mark2_armor.geo.json",
+              rp / "models/entity/mark2.geo.json",
+              rp / "animations/mark2.animation.json",
           ]
           for path in required:
               assert path.is_file() and path.stat().st_size > 0, f"Missing: {path}"
 
-          print("Bedrock manifests, JSON files, armor item IDs, attachables and geometry references: OK")
+          print("Legacy attachables, v11.2 full geometry, 461 animation clips and bone references: OK")
           PY
 
       - name: Package Resource Pack
