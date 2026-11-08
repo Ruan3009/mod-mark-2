@@ -122,6 +122,22 @@ def build_files(registry):
             generated[item_path] = dump(item)
             generated[attachable_path] = dump(attachable)
 
+    generated["development/behavior_pack/items/diagnostic_book.json"] = dump({
+        "format_version": "1.26.30",
+        "minecraft:item": {
+            "description": {
+                "identifier": "mark2:diagnostic_book",
+                "menu_category": {"category": "items"}
+            },
+            "components": {
+                "minecraft:icon": "book",
+                "minecraft:max_stack_size": 1,
+                "minecraft:display_name": {
+                    "value": "Livro de Diagnóstico Mark II"
+                }
+            }
+        }
+    })
     generated["development/resource_pack/textures/item_texture.json"] = dump(atlas)
     return generated
 
