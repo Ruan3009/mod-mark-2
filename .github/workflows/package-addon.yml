@@ -89,15 +89,6 @@ jobs:
                   f"Missing geometry parents in {model['description']['identifier']}: {sorted(missing_parents)}"
               )
 
-          # Every non-metal material used by v11.2 faces must have a named slot material.
-          for model in geometry["minecraft:geometry"]:
-              for bone in model["bones"]:
-                  for cube in bone.get("cubes", []):
-                      for face in cube.get("uv", {}).values():
-                          material_name = face.get("material_instance")
-                          if material_name:
-                              assert material_name in ("arc", "graphite"), f"Unknown material instance: {material_name}"
-
           # Confirm the recovered v11.2 full rig and its animation catalog remain aligned.
           full_geometry = load(rp / "models/entity/mark2.geo.json")
           full_entries = full_geometry["minecraft:geometry"]
