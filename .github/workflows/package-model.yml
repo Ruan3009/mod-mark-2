@@ -5,7 +5,9 @@ on:
     branches:
       - main
     paths:
+      - "mark2_v11_2_animation_v3_1_recovered.bbmodel"
       - "models/mark2_core.bbmodel"
+      - "models/mark2_core_review.bbmodel"
       - ".github/workflows/package-model.yml"
   workflow_dispatch:
 
@@ -19,30 +21,38 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Verify model file
-        run: test -s models/mark2_core.bbmodel
+      - name: Verify integrated and preserved model sources
+        run: |
+          test -s mark2_v11_2_animation_v3_1_recovered.bbmodel
+          test -s models/mark2_core.bbmodel
+          test -s models/mark2_core_review.bbmodel
 
-      - name: Create ZIP package
+      - name: Create downloadable source package
         run: |
           mkdir -p dist
-          cp models/mark2_core.bbmodel dist/Mark_II_Blockbench_Model.bbmodel
+          cp mark2_v11_2_animation_v3_1_recovered.bbmodel dist/Mark_II_Blockbench_Model_v11_2.bbmodel
+          cp models/mark2_core.bbmodel dist/Mark_II_Blockbench_Model_legacy.bbmodel
+          cp models/mark2_core_review.bbmodel dist/Mark_II_Blockbench_Model_visual_review.bbmodel
           cat > dist/LEIA-ME.txt <<'EOF'
-          IRON MAN MARK II - MODELO BLOCKBENCH
+          IRON MAN MARK II - FONTES BLOCKBENCH
 
-          1. Extraia este ZIP.
-          2. Abra o Blockbench.
-          3. Use Arquivo > Abrir Modelo.
-          4. Selecione Mark_II_Blockbench_Model.bbmodel.
+          Arquivo principal:
+          Mark_II_Blockbench_Model_v11_2.bbmodel
 
-          Este pacote contém o arquivo-fonte editável do modelo.
+          Versões anteriores preservadas:
+          - Mark_II_Blockbench_Model_legacy.bbmodel
+          - Mark_II_Blockbench_Model_visual_review.bbmodel
+
+          Abra o arquivo principal no Blockbench. Os arquivos anteriores
+          foram incluídos apenas para histórico e comparação.
           EOF
           cd dist
-          zip -9 Mark_II_Blockbench_Model.zip Mark_II_Blockbench_Model.bbmodel LEIA-ME.txt
+          zip -9 Mark_II_Blockbench_Model.zip Mark_II_Blockbench_Model_v11_2.bbmodel Mark_II_Blockbench_Model_legacy.bbmodel Mark_II_Blockbench_Model_visual_review.bbmodel LEIA-ME.txt
 
       - name: Upload downloadable ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Mark-II-Blockbench-Model
+          name: Mark-II-Blockbench-Model-v11.2
           path: dist/Mark_II_Blockbench_Model.zip
           if-no-files-found: error
           retention-days: 30
