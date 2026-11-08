@@ -4,6 +4,18 @@ Projeto em desenvolvimento de uma armadura inspirada na Mark II (2008), para Min
 
 ## Estado atual
 
+## Atualização técnica — 08/11/2026
+
+O workspace de modelagem contém o arquivo integrado **Iron Man Mark II — Geometry v11.2 + Animation Library v3.1**. A auditoria do arquivo registrou 54 grupos, 225 cubos, 3 texturas e 461 animações.
+
+Foram atualizados e conferidos no GitHub:
+- `development/resource_pack/models/entity/mark2.geo.json`: geometria completa exportada, 54 bones, 225 cubos, identificador `geometry.mark2.armor`.
+- `development/resource_pack/animations/mark2.animation.json`: 461 clipes Bedrock.
+
+**Atenção à diferença entre fonte e exportação:** `models/mark2_core.bbmodel` continua sendo o arquivo-fonte anterior (197 cubos). O arquivo integrado v11.2 + v3.1 ainda não foi enviado como `.bbmodel`; o conector de modelagem permitiu exportar os JSONs, mas não forneceu o conteúdo binário/textual bruto do projeto para transferi-lo ao GitHub. Portanto, não tratar o arquivo antigo como se fosse a versão integrada.
+
+A geometria completa exportada também ainda precisa ser ligada à estrutura de quatro attachables: os attachables existentes apontam para geometrias separadas (`geometry.mark2.helmet`, `geometry.mark2.chestplate`, `geometry.mark2.leggings` e `geometry.mark2.boots`), enquanto o novo arquivo completo declara `geometry.mark2.armor`. A versão atual do pacote não deve ser considerada pronta para teste in-game até essa integração, os controladores de animação e a lógica de voo serem concluídos.
+
 **Etapa 2 — modelagem e preparação do rig: em andamento.**
 
 A etapa 2 ainda não está concluída. O trabalho atual é aumentar o nível de detalhe, preparar as peças para animações independentes e validar a aparência antes de iniciar a implementação dos sistemas de voo e montagem.
