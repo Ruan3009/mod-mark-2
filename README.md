@@ -22,7 +22,7 @@ A branch de auditoria já contém quatro geometrias Bedrock separadas, derivadas
 
 Na revisão das geometrias separadas, encontrei 63 cubos de torso repetidos entre peitoral, leggings e botas. Removi os cubos duplicados apenas das geometrias de leggings e botas, mantendo os bones e a hierarquia de ligação. Contagens atuais: capacete 62 cubos, peitoral 113, leggings 40 e botas 10. A comparação das definições de cubos agora não encontra duplicações idênticas entre os quatro slots.
 
-Os quatro attachables foram conferidos: cada identificador de item aponta para uma geometria existente. Ainda falta testar o encaixe visual no jogador dentro do Minecraft e ligar seletivamente as animações necessárias por meio de `animations` e `scripts.animate`; não declarar isso como concluído.
+Os quatro attachables foram conferidos: cada identificador de item aponta para uma geometria existente. Também foram criados quatro arquivos de animação específicos por slot e um controlador compartilhado (`controller.animation.mark2.armor_movement`). Os attachables agora mapeiam os ciclos idle, walk e sprint para o controlador, usando `query.is_moving` e `query.is_sprinting`. As animações foram filtradas para bones existentes em cada geometria e os nomes do rig foram adaptados para a hierarquia Bedrock do equipamento. O vínculo passou na validação estrutural e no workflow; ainda precisa de teste visual dentro do jogo.
 
 ## Auditoria de geometria
 
@@ -38,7 +38,7 @@ Uma prévia frontal foi renderizada pelo Blockbench. Isso não substitui testes 
 
 ## Animações
 
-O JSON exportado contém 461 clipes. Os 54 nomes de bones usados pelo catálogo também existem na geometria unificada. A validação amostrada a 8 fps encontrou 0 erros e 23 avisos de partes atravessando o plano do chão, sobretudo em animações de pouso, recuperação, resgate e montagem. Nenhum animator aponta para bone inexistente e não foram encontrados keyframes fora da duração ou colisões temporais. A lista completa e as prioridades de correção estão em [docs/ANIMATION_VALIDATION_2026-11-08.md](docs/ANIMATION_VALIDATION_2026-11-08.md).
+A biblioteca completa contém 461 clipes e mantém referências aos 54 bones do rig unificado. Para a armadura vestível, foram extraídos 3 ciclos por slot (idle, walk e sprint), com bones filtrados e remapeados para as geometrias equipáveis. O controlador escolhe o ciclo conforme `query.is_moving` e `query.is_sprinting`. A validação amostrada a 8 fps da biblioteca completa encontrou 0 erros e 23 avisos de partes atravessando o plano do chão, sobretudo em animações de pouso, recuperação, resgate e montagem. Nenhum animator aponta para bone inexistente e não foram encontrados keyframes fora da duração ou colisões temporais. A lista completa e as prioridades de correção estão em [docs/ANIMATION_VALIDATION_2026-11-08.md](docs/ANIMATION_VALIDATION_2026-11-08.md).
 
 ## Pacotes e compatibilidade
 
@@ -46,7 +46,7 @@ Os Behavior/Resource Packs já contêm os quatro itens e attachables. Os manifes
 
 A compilação do addon foi executada após a correção das geometrias por slot e terminou com sucesso. O workflow validou manifests, quatro itens, attachables ligados às quatro geometrias v11.2, geometria unificada e 461 clipes com referências aos 54 bones. Gerou os dois `.mcpack` e o artefato `Iron-Man-Mark-II-MCAddon` (103.072 bytes; SHA-256 `807009756c06f23e7fc08be1903c23888c333e7ac29bb8ba5f03dfae030cdd93`). Execução: https://github.com/Ruan3009/mod-mark-2/actions/runs/42510336155.
 
-**Limite deste build:** a validação estrutural confirma os quatro mapeamentos para geometrias v11.2 e a remoção das duplicações de torso entre slots. Isso ainda não comprova alinhamento visual ou renderização correta no personagem. Não foi feito teste real dentro do Minecraft Android.
+**Limite deste build:** a validação estrutural confirma os quatro mapeamentos para geometrias v11.2, a remoção das duplicações de torso e o vínculo dos ciclos de movimento. Isso ainda não comprova alinhamento visual, transições corretas ou renderização no personagem. Não foi feito teste real dentro do Minecraft Android.
 
 ## Próximas etapas
 
