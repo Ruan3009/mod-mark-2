@@ -12,11 +12,17 @@ A fonte integrada Geometry v11.2 + Animation Library v3.1 já está preservada n
 
 As fontes anteriores foram mantidas: models/mark2_core.bbmodel e models/mark2_core_review.bbmodel. O PR #1 de refinamento visual foi incorporado à branch principal.
 
-## Integração pendente
+## Integração dos quatro equipamentos
 
-O pacote ainda não usa a geometria v11.2 nos quatro equipamentos. Os attachables apontam para geometry.mark2.helmet, geometry.mark2.chestplate, geometry.mark2.leggings e geometry.mark2.boots. Esses IDs ainda existem em mark2_armor.geo.json, mas essa geometria veio da estrutura anterior (20/125/97/69 cubos). A geometria integrada declara somente geometry.mark2.armor.
+A branch de auditoria já contém quatro geometrias Bedrock separadas, derivadas da fonte v11.2, e os quatro attachables apontam para os IDs correspondentes:
+- `geometry.mark2.v11_2.helmet`
+- `geometry.mark2.v11_2.chestplate`
+- `geometry.mark2.v11_2.leggings`
+- `geometry.mark2.v11_2.boots`
 
-Não basta trocar os quatro IDs pelo ID unificado: cada equipamento poderia desenhar a armadura inteira, gerando sobreposição. A geometria nova precisa ser repartida por slot, mantendo bones e pivôs compatíveis com o esqueleto do jogador. Os attachables atuais também não declaram animations nem scripts.animate, então a biblioteca de clipes ainda não está ligada a eles.
+Na revisão das geometrias separadas, encontrei 63 cubos de torso repetidos entre peitoral, leggings e botas. Removi os cubos duplicados apenas das geometrias de leggings e botas, mantendo os bones e a hierarquia de ligação. Contagens atuais: capacete 62 cubos, peitoral 113, leggings 40 e botas 10. A comparação das definições de cubos agora não encontra duplicações idênticas entre os quatro slots.
+
+Os quatro attachables foram conferidos: cada identificador de item aponta para uma geometria existente. Ainda falta testar o encaixe visual no jogador dentro do Minecraft e ligar seletivamente as animações necessárias por meio de `animations` e `scripts.animate`; não declarar isso como concluído.
 
 ## Auditoria de geometria
 
@@ -38,9 +44,9 @@ O JSON exportado contém 461 clipes. Os 54 nomes de bones usados pelo catálogo 
 
 Os Behavior/Resource Packs já contêm os quatro itens e attachables. Os manifests declaram mínimo 1.20.30. O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo do addon sem confirmar a versão-alvo.
 
-A compilação do addon foi executada nesta branch em 08/11/2026 e terminou com sucesso. O workflow validou manifests, quatro itens, attachables atualmente ligados às geometrias divididas antigas, a geometria unificada v11.2 e os 461 clipes (incluindo as referências aos 54 bones). Gerou os dois `.mcpack` e o artefato `Iron-Man-Mark-II-MCAddon` (84.450 bytes; SHA-256 `396cbbd5e47bed4f578648b6b15177bd9cd35f341b081e0dd9f440c29da9a0a7`).
+A compilação do addon foi executada nesta branch em 08/11/2026 e terminou com sucesso. O workflow validou manifests, quatro itens, attachables ligados às quatro geometrias v11.2 específicas por slot, a geometria unificada v11.2 e os 461 clipes (incluindo as referências aos 54 bones). Gerou os dois `.mcpack` e o artefato `Iron-Man-Mark-II-MCAddon` (84.450 bytes; SHA-256 `396cbbd5e47bed4f578648b6b15177bd9cd35f341b081e0dd9f440c29da9a0a7`).
 
-**Limite deste build:** ele ainda empacota os attachables ligados às geometrias antigas, pois a geometria v11.2 ainda não foi dividida e mapeada corretamente para os quatro slots. Portanto, a build passou estruturalmente, mas não demonstra que a nova armadura aparece no jogador. Não foi feito teste real dentro do Minecraft Android.
+**Limite deste build:** a validação estrutural confirma os quatro mapeamentos para geometrias v11.2 e a remoção das duplicações de torso entre slots. Isso ainda não comprova alinhamento visual ou renderização correta no personagem. Não foi feito teste real dentro do Minecraft Android.
 
 ## Próximas etapas
 
