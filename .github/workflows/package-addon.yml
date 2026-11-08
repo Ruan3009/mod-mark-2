@@ -22,6 +22,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Verify registry-generated item and attachable files
+        run: python tools/generate_armor_packs.py --check
+
       - name: Validate Bedrock pack metadata and references
         run: |
           python - <<'PY'
@@ -68,8 +71,26 @@ jobs:
               "leftLeg": "root",
               "rightLeg": "root",
           }
+          expected_bindings = {
+              "geometry.mark2.v11_2.helmet": {"head": "'head'"},
+              "geometry.mark2.v11_2.chestplate": {
+                  "body": "'body'", "leftArm": "'leftarm'", "rightArm": "'rightarm'"
+              },
+              "geometry.mark2.v11_2.leggings": {
+                  "leftLeg": "'leftleg'", "rightLeg": "'rightleg'"
+              },
+              "geometry.mark2.v11_2.boots": {
+                  "leftLeg": "'leftleg'", "rightLeg": "'rightleg'"
+              },
+          }
           for model in geometry["minecraft:geometry"]:
               bones = {bone["name"]: bone for bone in model["bones"]}
+              expected = expected_bindings[model["description"]["identifier"]]
+              for bone_name, binding in expected.items():
+                  assert bones[bone_name].get("binding") == binding, (
+                      f"Missing or incorrect model binding: "
+                      f"{model['description']['identifier']} / {bone_name}"
+                  )
               assert required_player_bones.keys() <= bones.keys(), (
                   f"Incomplete player skeleton in {model['description']['identifier']}: "
                   f"{sorted(required_player_bones.keys() - bones.keys())}"
@@ -174,7 +195,7 @@ jobs:
           for path in required:
               assert path.is_file() and path.stat().st_size > 0, f"Missing: {path}"
 
-          print("Four v11.2 slot geos, per-face materials, items, attachables, 461 clips and 54 animation bones: OK")
+          print("Modular registry, player-bone bindings, four armor slots, attachables, 461 clips and 54 animation bones: OK")
           PY
 
       - name: Package Resource Pack
