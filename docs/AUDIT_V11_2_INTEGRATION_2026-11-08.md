@@ -47,6 +47,20 @@ Removi os cubos desses bones apenas nas geometrias de leggings e botas. Os bones
 
 Os quatro attachables foram lidos novamente e cada item referencia uma geometria que existe no arquivo. Essa checagem é estrutural: não confirma ainda o encaixe visual no jogador nem elimina a necessidade de teste in-game.
 
+## Integração dos ciclos de movimento
+
+Foram adicionados quatro arquivos de animação, um por slot:
+- animations/mark2_helmet.animation.json
+- animations/mark2_chestplate.animation.json
+- animations/mark2_leggings.animation.json
+- animations/mark2_boots.animation.json
+
+Cada arquivo contém três ciclos extraídos da biblioteca original: idle, walk e sprint. Os canais foram filtrados para os bones presentes na geometria daquele slot. Os nomes do rig foram remapeados para a hierarquia Bedrock de armadura: torso → body, helmet → head, left_arm/right_arm → leftArm/rightArm, left_leg/right_leg → leftLeg/rightLeg e root → waist.
+
+O controlador compartilhado controller.animation.mark2.armor_movement seleciona idle, walking ou sprinting com query.is_moving e query.is_sprinting. Os quatro attachables declaram os aliases e executam o controlador em scripts.animate.
+
+A checagem estática confirmou que todos os bones usados pelos 12 clipes existem na geometria do respectivo slot, que todos os aliases apontam para clipes existentes e que os quatro attachables executam o controlador. Isso não prova a qualidade visual das transições no jogo; é necessária validação in-game.
+
 ## Auditoria das animações
 
 - A exportação Bedrock contém 461 clipes.
@@ -63,8 +77,8 @@ A validação amostrada não equivale a inspeção visual de cada animação nem
 - Os quatro IDs de itens são mark2:mark2_helmet, mark2:mark2_chestplate, mark2:mark2_leggings e mark2:mark2_boots.
 - Os manifests declaram mínimo 1.20.30.
 - O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo sem decidir a versão-alvo.
-- O workflow de empacotamento foi executado após a correção de slots e terminou com sucesso: https://github.com/Ruan3009/mod-mark-2/actions/runs/42510336155
-- O workflow validou manifests, itens, attachables, geometrias por slot, geometria unificada, 461 clipes e referências aos 54 bones.
+- O workflow de empacotamento foi executado após a correção de slots e a integração dos ciclos de movimento e terminou com sucesso: https://github.com/Ruan3009/mod-mark-2/actions/runs/42510570811
+- O workflow validou manifests, itens, attachables, geometrias por slot, geometria unificada, 461 clipes, referências aos 54 bones, os 12 clipes filtrados por slot e o controlador compartilhado.
 - Não foi feito teste real dentro do Minecraft Android.
 
 ## Próximas etapas
