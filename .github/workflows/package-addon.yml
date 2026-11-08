@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - audit/v11-2-integration-2026-11-08
     paths:
       - "development/**"
       - ".github/workflows/package-addon.yml"
+      - "mark2_v11_2_animation_v3_1_recovered.bbmodel"
   workflow_dispatch:
 
 permissions:
