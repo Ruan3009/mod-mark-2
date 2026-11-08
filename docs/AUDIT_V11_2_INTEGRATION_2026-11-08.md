@@ -53,8 +53,10 @@ Os attachables atuais também não incluem animations e scripts.animate. A bibli
 - Os quatro IDs são mark2:mark2_helmet, mark2:mark2_chestplate, mark2:mark2_leggings e mark2:mark2_boots.
 - Os manifests declaram mínimo 1.20.30.
 - O plano de voo registra que minecraft:input_air_controlled exige formato 1.21.90 ou superior. Não elevar o mínimo sem decidir a versão-alvo.
+- O workflow de empacotamento foi executado nesta branch em 08/11/2026 e terminou com sucesso: manifests, JSONs, quatro itens/attachables, geometria unificada v11.2, 461 animações e referências aos 54 bones validados; dois `.mcpack` empacotados e um `.mcaddon` gerado.
+- Artefato `Iron-Man-Mark-II-MCAddon`: 84.450 bytes, SHA-256 `396cbbd5e47bed4f578648b6b15177bd9cd35f341b081e0dd9f440c29da9a0a7`. Link da execução: https://github.com/Ruan3009/mod-mark-2/actions/runs/42505901864
+- O `.mcaddon` de teste ainda usa as geometrias antigas nos attachables; o build bem-sucedido não significa que a v11.2 já esteja visível no personagem.
 - Não foi feito teste real dentro do Minecraft Android.
-- A última execução conhecida do workflow de empacotamento do addon ocorreu antes da recuperação da fonte integrada. Nova build necessária após a integração dos quatro slots.
 
 ## Próxima sequência de trabalho
 
