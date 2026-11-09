@@ -6,6 +6,14 @@
       "materials": [
         {
           "*": "Material.default"
+        },
+        {
+          "body": "Material.glow",
+          "faceplate_hinge": "Material.glow",
+          "left_hand_repulsor": "Material.glow",
+          "right_hand_repulsor": "Material.glow",
+          "left_foot_bone": "Material.glow",
+          "right_foot_bone": "Material.glow"
         }
       ],
       "textures": [
