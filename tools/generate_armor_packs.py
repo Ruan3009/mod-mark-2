@@ -38,6 +38,7 @@ def build_files(registry):
         render_controller = armor_set.get(
             "render_controller", "controller.render.armor.v2"
         )
+        glow_render_controller = armor_set.get("glow_render_controller")
 
         for part in armor_set["parts"]:
             part_name = part["part"]
@@ -99,14 +100,15 @@ def build_files(registry):
                             **({"glow": glow_texture} if glow_texture else {})
                         },
                         "geometry": {
-                            "default": part["geometry"]
+                            "default": part["geometry"],
+                            **({"glow": part["glow_geometry"]} if glow_texture and part.get("glow_geometry") else {})
                         },
                         "scripts": {
                             "parent_setup": (
                                 f"v.{part['layer_variable']} = 0.0;"
                             )
                         },
-                        "render_controllers": [render_controller]
+                        "render_controllers": [render_controller] + ([glow_render_controller] if glow_texture and glow_render_controller else [])
                     }
                 }
             }

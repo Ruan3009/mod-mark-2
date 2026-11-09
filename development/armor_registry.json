@@ -23,7 +23,8 @@
           "menu_group": "minecraft:itemGroup.name.helmet",
           "bindings": {
             "head": "'head'"
-          }
+          },
+          "glow_geometry": "geometry.mark2.glow.helmet"
         },
         {
           "part": "chestplate",
@@ -38,7 +39,8 @@
             "body": "'body'",
             "leftArm": "'leftarm'",
             "rightArm": "'rightarm'"
-          }
+          },
+          "glow_geometry": "geometry.mark2.glow.chestplate"
         },
         {
           "part": "leggings",
@@ -52,7 +54,8 @@
           "bindings": {
             "leftLeg": "'leftleg'",
             "rightLeg": "'rightleg'"
-          }
+          },
+          "glow_geometry": "geometry.mark2.glow.leggings"
         },
         {
           "part": "boots",
@@ -66,11 +69,13 @@
           "bindings": {
             "leftLeg": "'leftleg'",
             "rightLeg": "'rightleg'"
-          }
+          },
+          "glow_geometry": "geometry.mark2.glow.boots"
         }
       ],
-      "glow_texture": "textures/entity/mark2_arc_cyan",
-      "glow_material": "entity_emissive_alpha"
+      "glow_texture": "textures/entity/mark2_glow_white_cyan",
+      "glow_material": "entity_emissive_alpha",
+      "glow_render_controller": "controller.render.mark2.glow"
     }
   ]
 }

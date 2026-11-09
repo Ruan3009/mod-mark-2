@@ -6,16 +6,20 @@
       "materials": [
         {
           "*": "Material.default"
-        },
-        {
-          "body": "Material.glow",
-          "head": "Material.glow",
-          "left_foot_bone": "Material.glow",
-          "right_foot_bone": "Material.glow"
         }
       ],
       "textures": [
-        "Texture.default",
+        "Texture.default"
+      ]
+    },
+    "controller.render.mark2.glow": {
+      "geometry": "Geometry.glow",
+      "materials": [
+        {
+          "*": "Material.glow"
+        }
+      ],
+      "textures": [
         "Texture.glow"
       ]
     }
