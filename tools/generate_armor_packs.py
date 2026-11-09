@@ -33,6 +33,8 @@ def build_files(registry):
         enchanted_texture = armor_set.get(
             "enchanted_texture", "textures/misc/enchanted_actor_glint"
         )
+        glow_texture = armor_set.get("glow_texture")
+        glow_material = armor_set.get("glow_material", "entity_emissive_alpha")
         render_controller = armor_set.get(
             "render_controller", "controller.render.armor.v2"
         )
@@ -88,11 +90,13 @@ def build_files(registry):
                         "identifier": item_id,
                         "materials": {
                             "default": "armor",
-                            "enchanted": "armor_enchanted"
+                            "enchanted": "armor_enchanted",
+                            **({"glow": glow_material} if glow_texture else {})
                         },
                         "textures": {
                             "default": texture,
-                            "enchanted": enchanted_texture
+                            "enchanted": enchanted_texture,
+                            **({"glow": glow_texture} if glow_texture else {})
                         },
                         "geometry": {
                             "default": part["geometry"]
