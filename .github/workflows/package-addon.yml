@@ -41,7 +41,7 @@ jobs:
 
           rp_manifest = load(rp / "manifest.json")
           bp_manifest = load(bp / "manifest.json")
-          expected_pack_version = [1, 0, 5]
+          expected_pack_version = [1, 0, 6]
           assert rp_manifest["header"]["version"] == expected_pack_version
           assert bp_manifest["header"]["version"] == expected_pack_version
           script_modules = [m for m in bp_manifest["modules"] if m.get("type") == "script"]
@@ -58,7 +58,7 @@ jobs:
           assert (bp / "scripts/main.js").is_file(), "Missing diagnostic script entry"
           assert rp_manifest["header"]["uuid"] != bp_manifest["header"]["uuid"]
           assert bp_manifest["dependencies"][0]["uuid"] == rp_manifest["header"]["uuid"]
-          expected_min_engine = [1, 26, 10]
+          expected_min_engine = [1, 26, 30]
           assert rp_manifest["header"]["min_engine_version"] == expected_min_engine
           assert bp_manifest["header"]["min_engine_version"] == expected_min_engine
 
