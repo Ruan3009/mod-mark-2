@@ -11,16 +11,18 @@
       "textures": {
         "default": "textures/entity/mark2_titanium",
         "enchanted": "textures/misc/enchanted_actor_glint",
-        "glow": "textures/entity/mark2_arc_cyan"
+        "glow": "textures/entity/mark2_glow_white_cyan"
       },
       "geometry": {
-        "default": "geometry.mark2.v11_2.leggings"
+        "default": "geometry.mark2.v11_2.leggings",
+        "glow": "geometry.mark2.glow.leggings"
       },
       "scripts": {
         "parent_setup": "v.leg_layer_visible = 0.0;"
       },
       "render_controllers": [
-        "controller.render.mark2.armor"
+        "controller.render.mark2.armor",
+        "controller.render.mark2.glow"
       ]
     }
   }
