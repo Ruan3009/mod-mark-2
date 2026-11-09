@@ -41,7 +41,7 @@ jobs:
 
           rp_manifest = load(rp / "manifest.json")
           bp_manifest = load(bp / "manifest.json")
-          expected_pack_version = [1, 0, 6]
+          expected_pack_version = [1, 0, 7]
           assert rp_manifest["header"]["version"] == expected_pack_version
           assert bp_manifest["header"]["version"] == expected_pack_version
           script_modules = [m for m in bp_manifest["modules"] if m.get("type") == "script"]
