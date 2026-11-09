@@ -5,11 +5,13 @@
       "identifier": "mark2:mark2_leggings",
       "materials": {
         "default": "armor",
-        "enchanted": "armor_enchanted"
+        "enchanted": "armor_enchanted",
+        "glow": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/mark2_titanium",
-        "enchanted": "textures/misc/enchanted_actor_glint"
+        "enchanted": "textures/misc/enchanted_actor_glint",
+        "glow": "textures/entity/mark2_arc_cyan"
       },
       "geometry": {
         "default": "geometry.mark2.v11_2.leggings"
