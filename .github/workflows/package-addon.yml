@@ -41,7 +41,7 @@ jobs:
 
           rp_manifest = load(rp / "manifest.json")
           bp_manifest = load(bp / "manifest.json")
-          expected_pack_version = [1, 0, 7]
+          expected_pack_version = [1, 0, 8]
           assert rp_manifest["header"]["version"] == expected_pack_version
           assert bp_manifest["header"]["version"] == expected_pack_version
           script_modules = [m for m in bp_manifest["modules"] if m.get("type") == "script"]
@@ -154,8 +154,8 @@ jobs:
               assert item["minecraft:item"]["description"]["identifier"] == item_id
               desc = attachable["minecraft:attachable"]["description"]
               assert desc["identifier"] == item_id
-              assert desc.get("render_controllers") == ["controller.render.armor.v2"], (
-                  f"{part} must use the current Bedrock armor render controller"
+              assert desc.get("render_controllers") == ["controller.render.mark2.armor"], (
+                  f"{part} must use the Mark II render controller"
               )
               geom = desc["geometry"]["default"]
               assert geom == f"geometry.mark2.v11_2.{part}", f"Wrong v11.2 geometry for {part}: {geom}"
@@ -164,6 +164,11 @@ jobs:
           diagnostic_book = load(bp / "items/diagnostic_book.json")
           assert diagnostic_book["minecraft:item"]["description"]["identifier"] == "mark2:diagnostic_book"
           assert diagnostic_book["minecraft:item"]["components"]["minecraft:max_stack_size"] == 1
+          assert diagnostic_book["minecraft:item"]["components"]["minecraft:icon"] == {"textures": {"default": "mark2_diagnostic_book"}}
+
+          item_atlas = load(rp / "textures/item_texture.json")["texture_data"]
+          for icon_key in ("mark2_helmet", "mark2_chestplate", "mark2_leggings", "mark2_boots", "mark2_diagnostic_book"):
+              assert icon_key in item_atlas, f"Missing item atlas entry: {icon_key}"
 
           # Clean implementation baseline: animations remain preserved in the RP,
           # but are intentionally not bound to attachables until static armor rendering
@@ -204,7 +209,9 @@ jobs:
               rp / "textures/items/mark2_chestplate.png",
               rp / "textures/items/mark2_leggings.png",
               rp / "textures/items/mark2_boots.png",
+              rp / "textures/items/mark2_diagnostic_book.png",
               rp / "textures/item_texture.json",
+              rp / "render_controllers/mark2.render_controllers.json",
               rp / "models/entity/mark2_v11_2_armor.geo.json",
               rp / "models/entity/mark2_armor.geo.json",
               rp / "models/entity/mark2.geo.json",

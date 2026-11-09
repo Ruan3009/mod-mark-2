@@ -13,6 +13,9 @@
     },
     "mark2_boots": {
       "textures": "textures/items/mark2_boots"
+    },
+    "mark2_diagnostic_book": {
+      "textures": "textures/items/mark2_diagnostic_book"
     }
   }
 }

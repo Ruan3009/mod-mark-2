@@ -10,7 +10,7 @@
       "texture": "textures/entity/mark2_titanium",
       "enchanted_texture": "textures/misc/enchanted_actor_glint",
       "geometry_file": "models/entity/mark2_v11_2_armor.geo.json",
-      "render_controller": "controller.render.armor.v2",
+      "render_controller": "controller.render.mark2.armor",
       "parts": [
         {
           "part": "helmet",

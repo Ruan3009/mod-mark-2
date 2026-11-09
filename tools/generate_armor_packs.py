@@ -36,10 +36,6 @@ def build_files(registry):
         render_controller = armor_set.get(
             "render_controller", "controller.render.armor.v2"
         )
-        if render_controller != "controller.render.armor.v2":
-            raise ValueError(
-                f"{armor_set['key']}: expected controller.render.armor.v2"
-            )
 
         for part in armor_set["parts"]:
             part_name = part["part"]
@@ -122,6 +118,10 @@ def build_files(registry):
             generated[item_path] = dump(item)
             generated[attachable_path] = dump(attachable)
 
+    atlas["texture_data"]["mark2_diagnostic_book"] = {
+        "textures": "textures/items/mark2_diagnostic_book"
+    }
+
     generated["development/behavior_pack/items/diagnostic_book.json"] = dump({
         "format_version": "1.26.30",
         "minecraft:item": {
@@ -130,7 +130,7 @@ def build_files(registry):
                 "menu_category": {"category": "items"}
             },
             "components": {
-                "minecraft:icon": "book",
+                "minecraft:icon": {"textures": {"default": "mark2_diagnostic_book"}},
                 "minecraft:max_stack_size": 1,
                 "minecraft:display_name": {
                     "value": "Livro de Diagnóstico Mark II"

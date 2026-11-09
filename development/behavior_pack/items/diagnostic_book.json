@@ -8,7 +8,11 @@
       }
     },
     "components": {
-      "minecraft:icon": "book",
+      "minecraft:icon": {
+        "textures": {
+          "default": "mark2_diagnostic_book"
+        }
+      },
       "minecraft:max_stack_size": 1,
       "minecraft:display_name": {
         "value": "Livro de Diagnóstico Mark II"
