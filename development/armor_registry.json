@@ -19,8 +19,8 @@
           "protection": 3,
           "geometry": "geometry.mark2.v11_2.helmet",
           "icon_key": "mark2_helmet",
-          "icon_texture": "textures/entity/mark2_titanium",
-          "menu_group": "itemGroup.name.helmet",
+          "icon_texture": "textures/items/mark2_helmet",
+          "menu_group": "minecraft:itemGroup.name.helmet",
           "bindings": {
             "head": "'head'"
           }
@@ -32,8 +32,8 @@
           "protection": 8,
           "geometry": "geometry.mark2.v11_2.chestplate",
           "icon_key": "mark2_chestplate",
-          "icon_texture": "textures/entity/mark2_titanium",
-          "menu_group": "itemGroup.name.chestplate",
+          "icon_texture": "textures/items/mark2_chestplate",
+          "menu_group": "minecraft:itemGroup.name.chestplate",
           "bindings": {
             "body": "'body'",
             "leftArm": "'leftarm'",
@@ -47,8 +47,8 @@
           "protection": 6,
           "geometry": "geometry.mark2.v11_2.leggings",
           "icon_key": "mark2_leggings",
-          "icon_texture": "textures/entity/mark2_titanium",
-          "menu_group": "itemGroup.name.leggings",
+          "icon_texture": "textures/items/mark2_leggings",
+          "menu_group": "minecraft:itemGroup.name.leggings",
           "bindings": {
             "leftLeg": "'leftleg'",
             "rightLeg": "'rightleg'"
@@ -61,8 +61,8 @@
           "protection": 3,
           "geometry": "geometry.mark2.v11_2.boots",
           "icon_key": "mark2_boots",
-          "icon_texture": "textures/entity/mark2_titanium",
-          "menu_group": "itemGroup.name.boots",
+          "icon_texture": "textures/items/mark2_boots",
+          "menu_group": "minecraft:itemGroup.name.boots",
           "bindings": {
             "leftLeg": "'leftleg'",
             "rightLeg": "'rightleg'"
