@@ -8,7 +8,10 @@
           "*": "Material.default"
         },
         {
-          "*": "Material.glow"
+          "body": "Material.glow",
+          "head": "Material.glow",
+          "left_foot_bone": "Material.glow",
+          "right_foot_bone": "Material.glow"
         }
       ],
       "textures": [
