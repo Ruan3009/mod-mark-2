@@ -68,7 +68,9 @@
             "rightLeg": "'rightleg'"
           }
         }
-      ]
+      ],
+      "glow_texture": "textures/entity/mark2_arc_cyan",
+      "glow_material": "entity_emissive_alpha"
     }
   ]
 }
