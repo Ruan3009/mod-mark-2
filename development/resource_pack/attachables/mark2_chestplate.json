@@ -5,10 +5,12 @@
       "identifier": "mark2:mark2_chestplate",
       "materials": {
         "default": "armor",
+        "glow": "entity_emissive_alpha",
         "enchanted": "armor_enchanted"
       },
       "textures": {
         "default": "textures/entity/mark2_titanium",
+        "glow": "textures/entity/mark2_arc_cyan",
         "enchanted": "textures/misc/enchanted_actor_glint"
       },
       "geometry": {
