@@ -4,23 +4,29 @@ Projeto em desenvolvimento de uma armadura inspirada na Mark II (2008), para Min
 
 ## Base confirmada
 
-A versão de referência fornecida pelo usuário é `1.0.9`, no arquivo `Iron_Man_Mark_II_Test(5).mcaddon`. Os manifests originais de Resource Pack e Behavior Pack foram conferidos como `[1, 0, 9]`. Builds anteriores 98 e 1.0.1 não devem ser usadas como base para esta linha de trabalho.
+A referência original desta linha é a versão `1.0.9`, no arquivo enviado `Iron_Man_Mark_II_Test(5).mcaddon`. Builds antigas 98 e 1.0.1 não devem ser usadas como base.
 
-## Atualização 1.0.11 — Player Fit e ícones
+## Atualização 1.0.12 — Ajuste de proporções e ícones
 
-Foi gerado localmente `Iron_Man_Mark_II_v1.0.11_PlayerFit_Icons.mcaddon`, derivado diretamente do pacote 1.0.9 anexado nesta conversa.
+A build `Iron_Man_Mark_II_v1.0.12_Fit_Refinement.mcaddon` foi gerada a partir da versão 1.0.11.
 
 Alterações:
-- Folga geométrica pequena e localizada no capacete, preservando largura e faceplate.
-- Margem adicional controlada nos shells dos braços, ombros, coxas, canelas e pés para reduzir a passagem do modelo do Steve.
-- Ícone das botas: removido o efeito azul/branco dos emissores, substituindo os pixels por tons metálicos neutros.
-- Ícone do capacete: os pixels luminosos foram deslocados 2 pixels para baixo, para aproximá-los da linha dos olhos em vez da testa.
-- Manifests Resource e Behavior atualizados em conjunto para `[1, 0, 11]`; UUIDs e dependência entre packs preservados.
+- Ícone das botas: removidos os dois pontos de brilho branco-azulado que ainda restavam; a área foi convertida para tons metálicos neutros.
+- Ícone do capacete: o brilho grande em cruz foi reduzido de 16 pixels para quatro pixels compactos, deslocados um pixel para baixo e alinhados à altura dos olhos.
+- Geometria do capacete: ajuste prioritário de proporção, com escala X 0,97, Y 1,07 e Z 0,98 ao redor do centro vertical; a faceplate não foi redesenhada.
+- Braços, ombros, coxas, canelas e pés: pequenos ajustes simétricos de X 0,98 e Z 0,97 para reduzir o volume sem mudar o desenho.
 
-Validação automatizada local: todos os JSONs foram analisados; os manifests foram conferidos; os quatro attachables continuam apontando para geometrias existentes; os PNGs dos ícones foram reabertos com sucesso. **Não foi possível testar renderização/oclusão dentro do Minecraft Bedrock nem validar o encaixe com um player real nesta etapa.** Portanto, a redução de clipping é uma tentativa geométrica controlada, não uma confirmação de que o Steve deixou de atravessar a armadura.
+Validação local:
+- 23 arquivos JSON analisados sem erros.
+- Manifests Resource e Behavior sincronizados em `[1, 0, 12]`.
+- Dependência entre os packs conferida.
+- Os quatro attachables continuam referenciando geometrias existentes.
+- O ícone das botas não contém pixels azul/ciano saturados; o ícone do capacete contém exatamente os quatro pixels planejados.
 
-O pacote `.mcaddon` gerado foi disponibilizado como artefato nesta conversa. O arquivo binário ainda não foi commitado no GitHub; este README registra as alterações e a validação realizada.
+**Limitação:** esta build ainda não foi testada dentro do Minecraft Bedrock com um jogador real. A validação acima é estrutural e visual dos PNGs, não confirma que todo clipping do Steve foi eliminado.
 
-## Fonte e histórico do projeto
+O pacote instalável foi entregue como arquivo nesta conversa. O repositório contém o script de reprodução e o relatório de validação; o binário `.mcaddon` não foi anexado ao commit.
+ 
+## Fonte e histórico
 
-A fonte integrada Geometry v11.2 + Animation Library v3.1 e o pipeline de validação continuam preservados no repositório. Não substituir a base 1.0.9 por builds antigas.
+A fonte Geometry v11.2 + Animation Library v3.1 e o histórico anterior continuam preservados. Para a revisão 1.0.12, a base imediata foi a 1.0.11 — não voltar à 1.0.9 para revisões subsequentes.
