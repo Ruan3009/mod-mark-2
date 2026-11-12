@@ -1,0 +1,21 @@
+{
+  "version": [1, 0, 12],
+  "base": "Iron_Man_Mark_II_v1.0.11_PlayerFit_Icons.mcaddon",
+  "output": "Iron_Man_Mark_II_v1.0.12_Fit_Refinement.mcaddon",
+  "sha256": "c2ab30feb93b8a429858cb4cfe15df6b91b322388be874487ec0d6bbcbdeac07",
+  "size_bytes": 160225,
+  "checks": {
+    "json_files_validated": 23,
+    "resource_behavior_manifests_synchronized": true,
+    "manifest_version": [1, 0, 12],
+    "attachables_geometry_references_validated": 4,
+    "boots_icon_blue_cyan_emissive_pixels": 0,
+    "helmet_icon_glow_pixels": 4,
+    "minecraft_in_game_player_fit_tested": false
+  },
+  "geometry_adjustments": {
+    "helmet_head_scale": {"x": 0.97, "y": 1.07, "z": 0.98, "center_y": 28.0},
+    "arms_shoulders_legs_feet_scale": {"x": 0.98, "z": 0.97}
+  },
+  "notes": "Structural and PNG validation only. No in-game Minecraft Bedrock player-occlusion test was performed. The .mcaddon was delivered in the conversation; the repository stores this validation record and the reproducible build script, not the binary archive."
+}
